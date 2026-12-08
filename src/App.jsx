@@ -10,7 +10,7 @@ import ToolsShowcase from './components/ToolsShowcase';
 import AcademicFrameworkSection from './components/AcademicFrameworkSection';
 import DemoRegisterBanner from './components/DemoRegisterBanner';
 import { DemoWelcomeModal, FloatingScrollDemoCard, FloatingWhatsAppButton } from './components/DemoPopupWidgets';
-import { CompareModal, InquiryModal, PaymentReturnModal } from './components/Modals';
+import { CompareModal, InquiryModal, PaymentReturnModal, LeadCaptureModal } from './components/Modals';
 
 export default function App() {
   const [trackFilter, setTrackFilter] = useState('all');
@@ -21,6 +21,7 @@ export default function App() {
   const [compareIds, setCompareIds] = useState([]);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
   const [inquiryProgramme, setInquiryProgramme] = useState(undefined);
+  const [leadModalMode, setLeadModalMode] = useState(null);
   const [activeSection, setActiveSection] = useState('overview');
   const [showWelcomePopup, setShowWelcomePopup] = useState(false);
   const [returnOrderId, setReturnOrderId] = useState('');
@@ -122,6 +123,7 @@ export default function App() {
       <Header
         activeSection={activeSection}
         onOpenInquiry={(prog) => setInquiryProgramme(prog)}
+        onOpenLead={(mode) => setLeadModalMode(mode)}
       />
 
       <main>
@@ -292,6 +294,12 @@ export default function App() {
       <PaymentReturnModal
         orderId={returnOrderId}
         onClose={() => setReturnOrderId('')}
+      />
+
+      <LeadCaptureModal
+        mode={leadModalMode}
+        programmes={PROGRAMMES}
+        onClose={() => setLeadModalMode(null)}
       />
     </div>
   );

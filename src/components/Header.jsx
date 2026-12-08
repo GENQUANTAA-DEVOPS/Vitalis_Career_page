@@ -1,9 +1,16 @@
 import React from 'react';
-import { MapPin, Calendar, ArrowUpRight, MessageCircle } from 'lucide-react';
-import { INSTITUTION_INFO, DEMO_REGISTRATION_URL, WHATSAPP_CONFIG } from '../data/curriculumData';
+import {
+  MapPin,
+  Calendar,
+  ArrowUpRight,
+  MessageCircle,
+  Download,
+  PhoneCall,
+} from 'lucide-react';
+import { INSTITUTION_INFO, WHATSAPP_CONFIG } from '../data/curriculumData';
 import { ScrollProgressBar } from './ScrollReveal';
 
-export default function Header({ onOpenInquiry, activeSection }) {
+export default function Header({ onOpenInquiry, onOpenLead, activeSection }) {
   const navItems = [
     { id: 'overview', label: 'Overview' },
     { id: 'catalog', label: '9 Programmes' },
@@ -33,7 +40,13 @@ export default function Header({ onOpenInquiry, activeSection }) {
               href={WHATSAPP_CONFIG.chatUrl}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 5, color: '#6ee7b7', fontWeight: 600 }}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 5,
+                color: '#6ee7b7',
+                fontWeight: 600,
+              }}
             >
               <MessageCircle size={13} /> WhatsApp: {WHATSAPP_CONFIG.numberDisplay}
             </a>
@@ -54,30 +67,29 @@ export default function Header({ onOpenInquiry, activeSection }) {
             />
           </a>
 
-          <nav className="header-nav" aria-label="Primary sections">
-            {navItems.slice(0, 5).map((item) => (
-              <a key={item.id} href={`#${item.id}`}>
-                {item.label}
-              </a>
-            ))}
-          </nav>
-
           <div className="header-actions">
-            <a
-              href={DEMO_REGISTRATION_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-outline-dark btn-sm header-demo-btn"
+            <button
+              type="button"
+              className="btn btn-outline-dark btn-sm"
+              onClick={() => onOpenLead('brochure')}
             >
-              <Calendar size={14} />
-              12th Dec Demo
-            </a>
+              <Download size={14} />
+              Download Course Brochure
+            </button>
+            <button
+              type="button"
+              className="btn btn-outline-dark btn-sm"
+              onClick={() => onOpenLead('consult')}
+            >
+              <PhoneCall size={14} />
+              Visit or Consult Us
+            </button>
             <button
               type="button"
               className="btn btn-crimson btn-sm"
               onClick={() => onOpenInquiry(null)}
             >
-              Pre-Register • ₹1,200
+              Apply Now: Pay Screening Fee
               <ArrowUpRight size={15} />
             </button>
           </div>
@@ -99,14 +111,21 @@ export default function Header({ onOpenInquiry, activeSection }) {
             ))}
           </div>
           <div className="subnav-cta">
-            <a
-              href={DEMO_REGISTRATION_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-crimson btn-sm"
+            <button
+              type="button"
+              className="btn btn-outline-dark btn-sm subnav-brochure-btn"
+              onClick={() => onOpenLead('brochure')}
             >
-              Register Free Demo
-            </a>
+              <Download size={14} />
+              Brochure
+            </button>
+            <button
+              type="button"
+              className="btn btn-crimson btn-sm"
+              onClick={() => onOpenInquiry(null)}
+            >
+              Apply Now: Pay Screening Fee
+            </button>
           </div>
         </div>
       </nav>

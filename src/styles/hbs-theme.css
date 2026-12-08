@@ -270,7 +270,9 @@ img {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 /* Buttons */
@@ -2557,14 +2559,13 @@ img {
   .header-inner {
     min-height: 64px;
     gap: 12px;
+    padding: 10px 0;
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   .brand-logo-img {
-    height: 38px;
-  }
-
-  .header-demo-btn {
-    display: none;
+    height: 40px;
   }
 
   .demo-cta-card {
@@ -2575,9 +2576,19 @@ img {
     width: 100%;
   }
 
+  .header-actions {
+    width: 100%;
+    justify-content: center;
+    gap: 8px;
+  }
+
   .header-actions .btn-sm {
     padding: 7px 10px;
-    font-size: 0.76rem;
+    font-size: 0.74rem;
+  }
+
+  .subnav-brochure-btn {
+    display: none;
   }
 
   .hero-section {

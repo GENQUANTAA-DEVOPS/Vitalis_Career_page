@@ -8,6 +8,9 @@ import {
   ShieldCheck,
   Loader2,
   AlertCircle,
+  Download,
+  PhoneCall,
+  Mail,
 } from 'lucide-react';
 import { load } from '@cashfreepayments/cashfree-js';
 import {
@@ -15,6 +18,8 @@ import {
   LMS_PORTAL_URL,
   INITIAL_REGISTRATION_FEE_INR,
   WHATSAPP_CONFIG,
+  CONTACT_EMAIL,
+  BROCHURE_URL,
 } from '../data/curriculumData';
 
 export function CompareModal({ programmes, onClose, onSelectForSyllabus }) {
@@ -245,12 +250,12 @@ export function InquiryModal({ programmes, initialProgramme, onClose }) {
         <div className="modal-header">
           <div>
             <div className="section-eyebrow" style={{ marginBottom: 2 }}>
-              {isDemo ? 'Live Online Event • 12th Dec, 5:00 PM IST' : 'VITALIS Cohort Pre-Registration • Hyderabad'}
+              {isDemo ? 'Live Online Event • 12th Dec, 5:00 PM IST' : 'VITALIS Admissions Screening • Hyderabad'}
             </div>
             <h3 style={{ fontSize: '1.35rem' }}>
               {isDemo
                 ? 'Register for Demo Session on AI in Healthcare'
-                : `Pre-Register Seat (₹${INITIAL_REGISTRATION_FEE_INR} via Cashfree)`}
+                : `Apply Now: Pay Screening Fee (₹${INITIAL_REGISTRATION_FEE_INR})`}
             </h3>
           </div>
           <button type="button" className="modal-close-btn" onClick={onClose} aria-label="Close">
@@ -491,7 +496,7 @@ export function InquiryModal({ programmes, initialProgramme, onClose }) {
                     {paying ? <Loader2 size={16} /> : <CreditCard size={16} />}
                     {paying
                       ? 'Connecting to Cashfree...'
-                      : `Pay ₹${INITIAL_REGISTRATION_FEE_INR} & Pre-Register Seat`}
+                      : `Pay ₹${INITIAL_REGISTRATION_FEE_INR} Screening Fee (Cashfree)`}
                   </button>
                 )}
 
@@ -600,6 +605,263 @@ export function PaymentReturnModal({ orderId, onClose }) {
                 </button>
               </div>
             </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function LeadCaptureModal({ mode, programmes, onClose }) {
+  const isBrochure = mode === 'brochure';
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [programmeTitle, setProgrammeTitle] = useState(programmes[0]?.title || '');
+  const [consultType, setConsultType] = useState('In-Person Campus Visit (Hyderabad)');
+  const [notes, setNotes] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+
+  if (!mode) return null;
+
+  const buildMailtoHref = () => {
+    const subject = isBrochure
+      ? `Course Brochure Request — ${name} (${programmeTitle})`
+      : `Visit / Consultation Request — ${name} (${consultType})`;
+    const body = [
+      `Request Type: ${isBrochure ? 'Download Course Brochure' : 'Visit or Consult Us'}`,
+      `Full Name: ${name}`,
+      `Email: ${email}`,
+      `Phone: ${phone}`,
+      `Programme of Interest: ${programmeTitle}`,
+      isBrochure ? '' : `Consultation Mode: ${consultType}`,
+      notes ? `Message / Preferred Date: ${notes}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+    return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const triggerBrochureDownload = () => {
+    const link = document.createElement('a');
+    link.href = BROCHURE_URL;
+    link.download = 'VITALIS-Course-Brochure-2026-2027.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSubmitting(true);
+
+    try {
+      await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: isBrochure
+            ? `VITALIS Brochure Download: ${name}`
+            : `VITALIS Consultation / Visit Request: ${name}`,
+          _template: 'table',
+          _captcha: 'false',
+          request_type: isBrochure ? 'Download Course Brochure' : 'Visit or Consult Us',
+          full_name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          programme_of_interest: programmeTitle,
+          consultation_mode: isBrochure ? 'N/A (Brochure Download)' : consultType,
+          notes: notes.trim() || 'None provided',
+        }),
+      });
+    } catch {
+      // Do not block brochure download or confirmation if offline / blocked
+    }
+
+    if (isBrochure) {
+      triggerBrochureDownload();
+    }
+    setSubmitting(false);
+    setSubmitted(true);
+  };
+
+  return (
+    <div
+      className="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label={isBrochure ? 'Download Course Brochure' : 'Visit or Consult Us'}
+    >
+      <div className="modal-panel" style={{ maxWidth: 620 }}>
+        <div className="modal-header">
+          <div>
+            <div className="section-eyebrow" style={{ marginBottom: 2 }}>
+              VITALIS Career Development • {CONTACT_EMAIL}
+            </div>
+            <h3 style={{ fontSize: '1.35rem', display: 'flex', alignItems: 'center', gap: 8 }}>
+              {isBrochure ? (
+                <>
+                  <Download size={19} color="#a51c30" /> Download Course Brochure (2026–2027)
+                </>
+              ) : (
+                <>
+                  <PhoneCall size={19} color="#a51c30" /> Visit Campus or Consult With Us
+                </>
+              )}
+            </h3>
+          </div>
+          <button type="button" className="modal-close-btn" onClick={onClose} aria-label="Close">
+            <X size={18} />
+          </button>
+        </div>
+
+        <div className="modal-body">
+          {submitted ? (
+            <div style={{ textAlign: 'center', padding: '16px 8px' }}>
+              <CheckCircle2 size={46} color="#14833e" style={{ marginBottom: 10 }} />
+              <h4 style={{ fontSize: '1.25rem', marginBottom: 8 }}>
+                {isBrochure
+                  ? 'Brochure Unlocked & Details Sent'
+                  : 'Consultation Request Sent'}
+              </h4>
+              <p style={{ fontSize: '0.92rem', color: 'var(--hbs-slate)', marginBottom: 18 }}>
+                Thank you, <strong>{name}</strong>. Your request has been submitted to{' '}
+                <strong>{CONTACT_EMAIL}</strong>.
+                {isBrochure
+                  ? ' Your brochure PDF download has started—if it did not start automatically, click below.'
+                  : ' Our Hyderabad academic team will reach out shortly.'}
+              </p>
+
+              <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
+                {isBrochure && (
+                  <a
+                    href={BROCHURE_URL}
+                    download="VITALIS-Course-Brochure-2026-2027.pdf"
+                    className="btn btn-crimson"
+                  >
+                    <Download size={15} /> Download Brochure PDF
+                  </a>
+                )}
+                <a href={buildMailtoHref()} className="btn btn-outline-dark btn-sm">
+                  <Mail size={15} /> Send via Email App
+                </a>
+                <a
+                  href={WHATSAPP_CONFIG.chatUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-whatsapp btn-sm"
+                >
+                  <MessageCircle size={15} /> Chat on WhatsApp
+                </a>
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="form-grid">
+              <div className="form-field">
+                <label htmlFor="lead-name">Full Name</label>
+                <input
+                  id="lead-name"
+                  type="text"
+                  required
+                  placeholder="Enter your full name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                />
+              </div>
+
+              <div className="form-field">
+                <label htmlFor="lead-phone">Phone Number</label>
+                <input
+                  id="lead-phone"
+                  type="tel"
+                  required
+                  placeholder="+91 9XXXXXXXXX"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                />
+              </div>
+
+              <div className="form-field full">
+                <label htmlFor="lead-email">Email Address</label>
+                <input
+                  id="lead-email"
+                  type="email"
+                  required
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
+
+              <div className="form-field full">
+                <label htmlFor="lead-prog">Programme of Interest</label>
+                <select
+                  id="lead-prog"
+                  value={programmeTitle}
+                  onChange={(e) => setProgrammeTitle(e.target.value)}
+                >
+                  {programmes.map((p) => (
+                    <option key={p.id} value={p.title}>
+                      0{p.id}. {p.title} ({p.durationDays} Days • {p.feeFormatted} + 18% GST)
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {!isBrochure && (
+                <div className="form-field full">
+                  <label htmlFor="lead-consult">Preferred Consultation / Visit Type</label>
+                  <select
+                    id="lead-consult"
+                    value={consultType}
+                    onChange={(e) => setConsultType(e.target.value)}
+                  >
+                    <option>In-Person Campus Visit (Hyderabad)</option>
+                    <option>Live Video / Online Counseling</option>
+                    <option>Phone Callback from Academic Advisor</option>
+                  </select>
+                </div>
+              )}
+
+              <div className="form-field full">
+                <label htmlFor="lead-notes">
+                  {isBrochure ? 'Questions / Academic Background (Optional)' : 'Preferred Date / Questions'}
+                </label>
+                <input
+                  id="lead-notes"
+                  type="text"
+                  placeholder={
+                    isBrochure
+                      ? 'e.g., Looking for 90-day AI & ML cohort details'
+                      : 'e.g., Would like to visit Hyderabad campus this Friday at 4 PM'
+                  }
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                />
+              </div>
+
+              <div className="form-field full" style={{ marginTop: 4 }}>
+                <button type="submit" className="btn btn-crimson" disabled={submitting}>
+                  {submitting ? (
+                    <>
+                      <Loader2 size={16} /> Sending Details...
+                    </>
+                  ) : isBrochure ? (
+                    <>
+                      <Download size={16} /> Submit &amp; Download Course Brochure
+                    </>
+                  ) : (
+                    <>
+                      <PhoneCall size={16} /> Request Campus Visit / Consultation
+                    </>
+                  )}
+                </button>
+              </div>
+            </form>
           )}
         </div>
       </div>
