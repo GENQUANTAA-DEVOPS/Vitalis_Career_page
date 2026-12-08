@@ -1,8 +1,5 @@
-"use client";
-
-import React, { useMemo, useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
+import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   LayoutDashboard,
@@ -79,7 +76,6 @@ export function AdminDashboard() {
 
   return (
     <div className="min-h-screen bg-[#FAFAFA]">
-      {/* Toast Notification */}
       <AnimatePresence>
         {toast && (
           <motion.div
@@ -95,15 +91,12 @@ export function AdminDashboard() {
       </AnimatePresence>
 
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:flex-row lg:px-8 lg:py-8">
-        {/* Left Sidebar */}
         <aside className="w-full shrink-0 lg:w-64">
           <div className="rounded-2xl border border-[#E4E4E7] bg-white p-4 shadow-sm lg:sticky lg:top-6">
             <div className="border-b border-[#E4E4E7] pb-4">
-              <Image
+              <img
                 src="/vitalis-brand-logo.jpg"
                 alt="Vitalis — HR, Placement, Career Development"
-                width={150}
-                height={50}
                 className="h-9 w-auto object-contain mix-blend-multiply"
               />
               <p className="mt-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#A60D1E]">
@@ -142,7 +135,7 @@ export function AdminDashboard() {
               })}
 
               <Link
-                href="/"
+                to="/"
                 className="flex shrink-0 items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-xs font-medium text-[#52525B] transition-colors hover:bg-zinc-50 hover:text-[#A60D1E] sm:text-sm"
               >
                 <span>View Live Careers Page</span>
@@ -163,9 +156,7 @@ export function AdminDashboard() {
           </div>
         </aside>
 
-        {/* Main Admin Workspace */}
         <div className="min-w-0 flex-1 space-y-6">
-          {/* Header Row */}
           <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E4E4E7] bg-white p-5 shadow-sm sm:flex-row sm:items-center">
             <div>
               <h1 className="font-display text-xl font-bold text-[#1F2024] sm:text-2xl">
@@ -189,7 +180,6 @@ export function AdminDashboard() {
             </motion.button>
           </div>
 
-          {/* Top KPI Row */}
           <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
             <div className="rounded-2xl border border-[#E4E4E7] bg-white p-5 shadow-sm">
               <div className="flex items-center justify-between text-xs text-[#71717A]">
@@ -238,10 +228,8 @@ export function AdminDashboard() {
             </div>
           </div>
 
-          {/* Section Content */}
           {section === "Overview" && (
             <div className="space-y-6">
-              {/* Stack Readiness Strip */}
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
                 {[
                   { name: "HR OS", status: "Pipeline Synced" },

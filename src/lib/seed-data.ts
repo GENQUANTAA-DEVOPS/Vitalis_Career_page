@@ -39,12 +39,12 @@ export const SEED_JOBS: JobPosting[] = [
     postedDate: "Dec 5, 2026",
     isHiringDrive: true,
     status: "Open",
-    skills: ["Python", "FastAPI", "Next.js", "TypeScript", "PostgreSQL"],
+    skills: ["Python", "FastAPI", "React", "TypeScript", "PostgreSQL"],
     description:
       "Architect core microservices and responsive web interfaces powering Vitalis Workforce's internal HR OS, HRMS onboarding engine, and AI Calling Agent orchestration.",
     responsibilities: [
       "Design low-latency FastAPI REST endpoints with PostgreSQL, Redis queues, and webhook workers.",
-      "Build clean, high-craft Next.js & TypeScript interfaces for recruiters and partner hospitals.",
+      "Build clean, high-craft React & TypeScript interfaces for recruiters and partner hospitals.",
       "Maintain automated test coverage, audit trails, and DPDP-compliant data access controls.",
     ],
     perks: [

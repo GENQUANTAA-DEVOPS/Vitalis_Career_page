@@ -1,8 +1,5 @@
-"use client";
-
-import React, { useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
@@ -21,13 +18,10 @@ export function Navbar() {
     <header className="sticky top-0 z-40 w-full border-b border-[#E4E4E7] bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Left: Vitalis Crimson & Charcoal Logo + Careers badge */}
-        <Link href="/" className="group flex items-center gap-3">
-          <Image
+        <Link to="/" className="group flex items-center gap-3">
+          <img
             src="/vitalis-brand-logo.jpg"
             alt="Vitalis — HR, Placement, Career Development"
-            width={168}
-            height={56}
-            priority
             className="h-10 w-auto object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-[1.02] sm:h-11"
           />
           <span className="hidden rounded-full border border-[#F3C4C9] bg-[#FDF2F3] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#A60D1E] sm:inline-flex">

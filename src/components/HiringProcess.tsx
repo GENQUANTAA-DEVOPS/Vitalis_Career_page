@@ -1,6 +1,3 @@
-"use client";
-
-import React from "react";
 import { motion } from "framer-motion";
 import { Inbox, PhoneCall, Users, FileCheck2 } from "lucide-react";
 
@@ -56,7 +53,6 @@ export function HiringProcess() {
         </motion.div>
 
         <div className="relative mt-10">
-          {/* Desktop horizontal connector */}
           <div
             aria-hidden="true"
             className="absolute left-12 right-12 top-10 hidden h-0.5 bg-[#E4E4E7] lg:block"

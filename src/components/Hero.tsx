@@ -1,6 +1,3 @@
-"use client";
-
-import React from "react";
 import { motion } from "framer-motion";
 import { Search, MapPin, Briefcase } from "lucide-react";
 
@@ -25,7 +22,6 @@ export function Hero({
 }: HeroProps) {
   return (
     <section className="relative overflow-hidden border-b border-[#E4E4E7] bg-white pb-14 pt-14 sm:pb-20 sm:pt-20">
-      {/* Subtle architectural grid with warm crimson tint */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#A60D1E0C_1px,transparent_1px),linear-gradient(to_bottom,#A60D1E0C_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_15%,#000_60%,transparent_100%)]"
@@ -37,7 +33,6 @@ export function Hero({
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          {/* Pill Badge */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -51,7 +46,6 @@ export function Hero({
             <span>We&apos;re Hiring • Hyderabad &amp; Remote</span>
           </motion.div>
 
-          {/* Headline — high-contrast Charcoal & Crimson Red */}
           <motion.h1
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -65,7 +59,6 @@ export function Hero({
             at Vitalis.
           </motion.h1>
 
-          {/* Subheadline */}
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -77,7 +70,6 @@ export function Hero({
           </motion.p>
         </div>
 
-        {/* Floating Search & Filter Bar */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -85,7 +77,6 @@ export function Hero({
           className="mx-auto mt-10 max-w-4xl rounded-2xl border border-[#E4E4E7] bg-white p-2.5 shadow-md"
         >
           <div className="grid grid-cols-1 gap-2 md:grid-cols-12 md:items-center">
-            {/* Search Input */}
             <div className="flex items-center gap-2.5 rounded-xl bg-[#F5F5F7] px-3.5 py-2.5 md:col-span-6">
               <Search className="h-4 w-4 shrink-0 text-[#A60D1E]" />
               <input
@@ -98,7 +89,6 @@ export function Hero({
               />
             </div>
 
-            {/* Location Dropdown */}
             <div className="flex items-center gap-2 rounded-xl bg-[#F5F5F7] px-3 py-2.5 md:col-span-3">
               <MapPin className="h-4 w-4 shrink-0 text-[#A60D1E]" />
               <select
@@ -114,7 +104,6 @@ export function Hero({
               </select>
             </div>
 
-            {/* Work Type Dropdown */}
             <div className="flex items-center gap-2 rounded-xl bg-[#F5F5F7] px-3 py-2.5 md:col-span-3">
               <Briefcase className="h-4 w-4 shrink-0 text-[#26262A]" />
               <select

@@ -1,5 +1,3 @@
-"use client";
-
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { SEED_APPLICANTS, SEED_JOBS } from "@/lib/seed-data";
 import {
@@ -62,8 +60,8 @@ const JobsContext = createContext<JobsContextValue | undefined>(undefined);
 
 /**
  * Provides reactive job & applicant state backed by localStorage.
- * All mutations are isolated behind async-ready methods so they can
- * be swapped to REST API calls (FastAPI/PostgreSQL) without UI changes.
+ * All mutations are isolated behind clean methods so they can be
+ * swapped to REST API calls (FastAPI/PostgreSQL) without UI changes.
  */
 export function JobsProvider({ children }: { children: React.ReactNode }) {
   const [jobs, setJobs] = useState<JobPosting[]>(SEED_JOBS);
@@ -71,7 +69,6 @@ export function JobsProvider({ children }: { children: React.ReactNode }) {
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
   const [isHydrated, setIsHydrated] = useState(false);
 
-  // Hydrate from localStorage on client mount
   useEffect(() => {
     try {
       const storedJobs = window.localStorage.getItem(JOBS_STORAGE_KEY);
@@ -99,13 +96,12 @@ export function JobsProvider({ children }: { children: React.ReactNode }) {
         setIsAdminAuthenticated(true);
       }
     } catch {
-      // Ignore storage access failures in restricted browsing modes
+      // Ignore storage access failures
     } finally {
       setIsHydrated(true);
     }
   }, []);
 
-  // Persist jobs updates
   useEffect(() => {
     if (!isHydrated) return;
     try {
@@ -115,7 +111,6 @@ export function JobsProvider({ children }: { children: React.ReactNode }) {
     }
   }, [jobs, isHydrated]);
 
-  // Persist applicants updates
   useEffect(() => {
     if (!isHydrated) return;
     try {
@@ -125,7 +120,6 @@ export function JobsProvider({ children }: { children: React.ReactNode }) {
     }
   }, [applicants, isHydrated]);
 
-  // Cross-tab synchronization
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
       if (e.key === JOBS_STORAGE_KEY && e.newValue) {

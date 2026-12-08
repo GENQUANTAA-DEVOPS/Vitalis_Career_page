@@ -1,8 +1,3 @@
-"use client";
-
-import React from "react";
-import Link from "next/link";
-import Image from "next/image";
 import { MapPin, ShieldCheck } from "lucide-react";
 
 export function Footer() {
@@ -11,11 +6,9 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           <div>
-            <Image
+            <img
               src="/vitalis-brand-logo.jpg"
               alt="Vitalis — HR, Placement, Career Development"
-              width={168}
-              height={56}
               className="h-10 w-auto object-contain mix-blend-multiply"
             />
             <p className="mt-3 text-xs leading-relaxed text-[#52525B]">
@@ -34,14 +27,14 @@ export function Footer() {
             </h3>
             <ul className="mt-3 space-y-2 text-xs text-[#52525B]">
               <li>
-                <Link href="/#jobs" className="hover:text-[#A60D1E]">
+                <a href="#jobs" className="hover:text-[#A60D1E]">
                   Open Roles
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href="/#process" className="hover:text-[#A60D1E]">
+                <a href="#process" className="hover:text-[#A60D1E]">
                   Our Hiring Process
-                </Link>
+                </a>
               </li>
             </ul>
           </div>

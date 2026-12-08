@@ -1,8 +1,5 @@
-"use client";
-
 import React, { useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, ShieldCheck, AlertCircle } from "lucide-react";
 import { useJobs } from "@/context/JobsContext";
@@ -34,7 +31,7 @@ export function AdminLogin() {
         className="w-full max-w-md"
       >
         <Link
-          href="/"
+          to="/"
           className="mb-6 inline-flex items-center gap-1.5 text-xs font-medium text-[#52525B] transition-colors hover:text-[#A60D1E]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
@@ -43,12 +40,9 @@ export function AdminLogin() {
 
         <div className="rounded-2xl border border-[#E4E4E7] bg-white p-7 shadow-md sm:p-8">
           <div className="border-b border-[#E4E4E7] pb-5">
-            <Image
+            <img
               src="/vitalis-brand-logo.jpg"
               alt="Vitalis — HR, Placement, Career Development"
-              width={168}
-              height={56}
-              priority
               className="h-11 w-auto object-contain mix-blend-multiply"
             />
             <h1 className="mt-4 font-display text-xl font-bold text-[#1F2024]">

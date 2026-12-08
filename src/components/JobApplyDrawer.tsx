@@ -1,6 +1,3 @@
-"use client";
-
-import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   X,
@@ -26,7 +23,6 @@ export function JobApplyDrawer({ job, onClose }: JobApplyDrawerProps) {
     <AnimatePresence>
       {job && (
         <div className="fixed inset-0 z-50 flex justify-end">
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -35,7 +31,6 @@ export function JobApplyDrawer({ job, onClose }: JobApplyDrawerProps) {
             className="fixed inset-0 bg-[#1F2024]/40 backdrop-blur-sm"
           />
 
-          {/* Slide-Over Panel */}
           <motion.aside
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
@@ -43,7 +38,6 @@ export function JobApplyDrawer({ job, onClose }: JobApplyDrawerProps) {
             transition={{ type: "spring", damping: 30, stiffness: 300 }}
             className="relative z-10 flex h-full w-full max-w-xl flex-col border-l border-[#E4E4E7] bg-white shadow-2xl"
           >
-            {/* Header */}
             <div className="border-b border-[#E4E4E7] px-6 py-5">
               <div className="flex items-start justify-between gap-4">
                 <div>
@@ -87,7 +81,6 @@ export function JobApplyDrawer({ job, onClose }: JobApplyDrawerProps) {
               </div>
             </div>
 
-            {/* Body */}
             <div className="flex-1 overflow-y-auto px-6 py-6">
               <motion.div
                 initial={{ opacity: 0, y: 10 }}

@@ -1,12 +1,11 @@
-"use client";
-
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MapPin, Briefcase, Clock, ArrowUpRight, Sparkles } from "lucide-react";
 import { Department, JobPosting } from "@/lib/types";
 import { useJobs } from "@/context/JobsContext";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const GOOGLE_FORM_URL = "https://forms.gle/SdBzCxdc1FuuMcRG6";
 
 export type DepartmentFilter = "All Departments" | Department;
 
@@ -81,7 +80,6 @@ export function JobList({
   return (
     <section id="jobs" className="py-14 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -103,7 +101,6 @@ export function JobList({
           </p>
         </motion.div>
 
-        {/* Animated layoutId Department Pills */}
         <div className="mt-6 flex flex-wrap items-center gap-2">
           {DEPARTMENT_TABS.map((dept) => {
             const isActive = selectedDepartment === dept;
@@ -129,7 +126,6 @@ export function JobList({
           })}
         </div>
 
-        {/* Job Rows / Cards */}
         <AnimatePresence mode="wait">
           {filteredJobs.length === 0 ? (
             <motion.div
@@ -182,7 +178,6 @@ export function JobList({
                   className="group cursor-pointer rounded-2xl border border-[#E4E4E7] bg-white p-5 shadow-sm transition-all hover:border-[#A60D1E]/40 hover:shadow-md sm:p-6"
                 >
                   <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-                    {/* Left Info */}
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-mono text-[11px] font-medium text-[#71717A]">
@@ -219,7 +214,6 @@ export function JobList({
                       </div>
                     </div>
 
-                    {/* Right Compensation & CTA */}
                     <div className="flex items-center justify-between gap-4 border-t border-[#E4E4E7] pt-3 lg:border-t-0 lg:pt-0">
                       <div className="lg:text-right">
                         <p className="font-mono text-base font-bold text-[#1F2024]">
@@ -240,7 +234,7 @@ export function JobList({
                           Details
                         </button>
                         <a
-                          href="https://forms.gle/SdBzCxdc1FuuMcRG6"
+                          href={GOOGLE_FORM_URL}
                           onClick={(e) => e.stopPropagation()}
                           className="inline-flex items-center gap-1.5 rounded-xl bg-[#A60D1E] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#850A17]"
                         >

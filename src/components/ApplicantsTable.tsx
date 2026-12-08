@@ -1,6 +1,4 @@
-"use client";
-
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { PhoneCall, FileText, ExternalLink, MapPin } from "lucide-react";
 import { PipelineStage } from "@/lib/types";
 import { useJobs } from "@/context/JobsContext";
