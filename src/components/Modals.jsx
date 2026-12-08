@@ -1,8 +1,21 @@
-import React, { useState } from 'react';
-import { X, CheckCircle2, MessageCircle, ExternalLink } from 'lucide-react';
-import { DEMO_REGISTRATION_URL } from '../data/curriculumData';
-
-const WHATSAPP_NUMBER = '917036955133';
+import React, { useState, useEffect } from 'react';
+import {
+  X,
+  CheckCircle2,
+  MessageCircle,
+  ExternalLink,
+  CreditCard,
+  ShieldCheck,
+  Loader2,
+  AlertCircle,
+} from 'lucide-react';
+import { load } from '@cashfreepayments/cashfree-js';
+import {
+  DEMO_REGISTRATION_URL,
+  LMS_PORTAL_URL,
+  INITIAL_REGISTRATION_FEE_INR,
+  WHATSAPP_CONFIG,
+} from '../data/curriculumData';
 
 export function CompareModal({ programmes, onClose, onSelectForSyllabus }) {
   if (!programmes || programmes.length === 0) return null;
@@ -125,23 +138,27 @@ export function InquiryModal({ programmes, initialProgramme, onClose }) {
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [background, setBackground] = useState('Engineering / IT / CS');
-  const [submitted, setSubmitted] = useState(false);
+  const [submittedWhatsApp, setSubmittedWhatsApp] = useState(false);
+  const [paying, setPaying] = useState(false);
+  const [paymentError, setPaymentError] = useState('');
+  const [verifiedPayment, setVerifiedPayment] = useState(null);
 
   const isDemo = selectedId === 'demo';
   const chosen = isDemo
     ? {
+        id: 'demo',
         title: 'Live Demo Session on AI in Healthcare (12th Dec, 5:00 PM IST)',
         durationDays: 1,
         feeFormatted: 'No Fee to Attend',
       }
     : programmes.find((p) => String(p.id) === selectedId) || programmes[0];
 
-  const buildWhatsAppUrl = () => {
+  const buildWhatsAppUrl = (extraOrderId = '') => {
     const feeLine = isDemo
       ? 'Live Online • No Fee to Attend'
       : `${chosen.durationDays} Days • ${chosen.feeFormatted} + 18% GST`;
     const lines = [
-      '*VITALIS Career Development — Inquiry / Registration*',
+      '*VITALIS Career Development — Enrollment / Inquiry*',
       `*Track / Session:* ${chosen.title}`,
       `*Format / Tuition:* ${feeLine}`,
       `*Full Name:* ${name.trim()}`,
@@ -149,30 +166,91 @@ export function InquiryModal({ programmes, initialProgramme, onClose }) {
       `*Phone:* ${phone.trim()}`,
       `*Background:* ${background}`,
     ];
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+    if (extraOrderId) {
+      lines.push(`*Initial Registration Paid:* ₹${INITIAL_REGISTRATION_FEE_INR} (Order ID: ${extraOrderId})`);
+    }
+    return `https://wa.me/${WHATSAPP_CONFIG.numberRaw}?text=${encodeURIComponent(lines.join('\n'))}`;
   };
 
-  const whatsappUrl = submitted ? buildWhatsAppUrl() : '';
-
-  const handleSubmit = (e) => {
+  const handleWhatsAppSubmit = (e) => {
     e.preventDefault();
-    const url = buildWhatsAppUrl();
-    window.open(url, '_blank', 'noopener,noreferrer');
-    setSubmitted(true);
+    setPaymentError('');
+    window.open(buildWhatsAppUrl(), '_blank', 'noopener,noreferrer');
+    setSubmittedWhatsApp(true);
+  };
+
+  const handleCashfreePayment = async () => {
+    setPaymentError('');
+    const digits = phone.replace(/\D/g, '');
+    if (!name.trim() || !email.trim() || digits.length < 10) {
+      setPaymentError('Please enter your full name, valid email address, and 10-digit phone number.');
+      return;
+    }
+
+    setPaying(true);
+    try {
+      const orderRes = await fetch('/api/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          phone: digits.slice(-10),
+          background,
+          programmeId: chosen.id,
+          programmeTitle: chosen.title,
+        }),
+      });
+
+      const orderData = await orderRes.json();
+      if (!orderRes.ok || !orderData.payment_session_id) {
+        throw new Error(
+          orderData.error ||
+            'Payment gateway endpoint is unavailable in plain local Vite dev mode. Deploy on Vercel or run `vercel dev` with Cashfree environment keys.',
+        );
+      }
+
+      const cashfree = await load({
+        mode: orderData.mode === 'sandbox' ? 'sandbox' : 'production',
+      });
+
+      const result = await cashfree.checkout({
+        paymentSessionId: orderData.payment_session_id,
+        redirectTarget: '_modal',
+      });
+
+      if (result?.error) {
+        throw new Error(result.error.message || 'Payment was cancelled or failed.');
+      }
+
+      const verifyRes = await fetch(
+        `/api/verify-order?order_id=${encodeURIComponent(orderData.order_id)}`,
+      );
+      const verifyData = await verifyRes.json();
+      if (!verifyRes.ok) {
+        throw new Error(verifyData.error || 'Could not verify payment status.');
+      }
+
+      setVerifiedPayment(verifyData);
+    } catch (err) {
+      setPaymentError(err?.message || 'Unable to initiate Cashfree checkout.');
+    } finally {
+      setPaying(false);
+    }
   };
 
   return (
-    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Admissions Inquiry">
-      <div className="modal-panel" style={{ maxWidth: 640 }}>
+    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Admissions and Registration">
+      <div className="modal-panel" style={{ maxWidth: 660 }}>
         <div className="modal-header">
           <div>
             <div className="section-eyebrow" style={{ marginBottom: 2 }}>
-              {isDemo ? 'Live Online Event • 12th Dec, 5:00 PM IST' : 'VITALIS Admissions • Hyderabad'}
+              {isDemo ? 'Live Online Event • 12th Dec, 5:00 PM IST' : 'VITALIS Admissions & LMS Portal'}
             </div>
             <h3 style={{ fontSize: '1.35rem' }}>
               {isDemo
                 ? 'Register for Demo Session on AI in Healthcare'
-                : 'Request Detailed Syllabus & Cohort Dates'}
+                : `Enroll (₹${INITIAL_REGISTRATION_FEE_INR} Registration) or Request Syllabus`}
             </h3>
           </div>
           <button type="button" className="modal-close-btn" onClick={onClose} aria-label="Close">
@@ -181,26 +259,67 @@ export function InquiryModal({ programmes, initialProgramme, onClose }) {
         </div>
 
         <div className="modal-body">
-          {submitted ? (
-            <div style={{ textAlign: 'center', padding: '20px 10px' }}>
-              <CheckCircle2 size={44} color="#115e67" style={{ marginBottom: 12 }} />
-              <h4 style={{ fontSize: '1.25rem', marginBottom: 8 }}>
-                {isDemo ? 'Demo Registration Confirmed' : 'Academic Inquiry Recorded'}
+          {verifiedPayment ? (
+            <div style={{ textAlign: 'center', padding: '18px 8px' }}>
+              {verifiedPayment.paid ? (
+                <CheckCircle2 size={46} color="#14833e" style={{ marginBottom: 12 }} />
+              ) : (
+                <AlertCircle size={46} color="#b4822c" style={{ marginBottom: 12 }} />
+              )}
+              <h4 style={{ fontSize: '1.3rem', marginBottom: 8 }}>
+                {verifiedPayment.paid
+                  ? 'Initial Registration Payment Verified'
+                  : `Payment Status: ${verifiedPayment.order_status}`}
               </h4>
-              <p style={{ fontSize: '0.92rem', color: 'var(--hbs-slate)', marginBottom: 18 }}>
-                Thank you, <strong>{name}</strong>. Your details for{' '}
-                <strong>{chosen.title}</strong> ({isDemo ? 'Live Online • No Fee to Attend' : `${chosen.durationDays} days • ${chosen.feeFormatted} + 18% GST`})
-                have been prepared for VITALIS Admissions on WhatsApp (+91 7036955133).
+              <p style={{ fontSize: '0.92rem', color: 'var(--hbs-slate)', marginBottom: 14 }}>
+                Order ID: <strong>{verifiedPayment.order_id}</strong> • Amount:{' '}
+                <strong>
+                  ₹{verifiedPayment.order_amount} {verifiedPayment.order_currency}
+                </strong>
+                <br />
+                Programme: <strong>{chosen.title}</strong>
               </p>
-              <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
                 <a
-                  href={whatsappUrl}
+                  href={LMS_PORTAL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-crimson"
                 >
+                  Open Vitalis LMS Portal
+                  <ExternalLink size={15} />
+                </a>
+                <a
+                  href={buildWhatsAppUrl(verifiedPayment.order_id)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-whatsapp"
+                >
+                  <MessageCircle size={15} />
+                  Send Receipt on WhatsApp
+                </a>
+              </div>
+            </div>
+          ) : submittedWhatsApp ? (
+            <div style={{ textAlign: 'center', padding: '20px 10px' }}>
+              <CheckCircle2 size={44} color="#115e67" style={{ marginBottom: 12 }} />
+              <h4 style={{ fontSize: '1.25rem', marginBottom: 8 }}>
+                {isDemo ? 'Demo Inquiry Prepared' : 'Academic Inquiry Recorded'}
+              </h4>
+              <p style={{ fontSize: '0.92rem', color: 'var(--hbs-slate)', marginBottom: 18 }}>
+                Thank you, <strong>{name}</strong>. Your details for{' '}
+                <strong>{chosen.title}</strong> have been prepared for VITALIS Admissions on
+                WhatsApp ({WHATSAPP_CONFIG.numberDisplay}).
+              </p>
+              <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
+                <a
+                  href={buildWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-whatsapp"
+                >
                   <MessageCircle size={16} />
-                  Open WhatsApp (+91 7036955133)
+                  Open WhatsApp ({WHATSAPP_CONFIG.numberDisplay})
                 </a>
                 <button type="button" className="btn btn-outline-dark" onClick={onClose}>
                   Return to Curriculum Catalog
@@ -208,7 +327,7 @@ export function InquiryModal({ programmes, initialProgramme, onClose }) {
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="form-grid">
+            <form onSubmit={handleWhatsAppSubmit} className="form-grid">
               <div className="form-field full">
                 <label htmlFor="inq-prog">Session or Programme of Interest</label>
                 <select
@@ -252,12 +371,12 @@ export function InquiryModal({ programmes, initialProgramme, onClose }) {
               </div>
 
               <div className="form-field">
-                <label htmlFor="inq-phone">Phone Number</label>
+                <label htmlFor="inq-phone">Phone Number (10-digit mobile)</label>
                 <input
                   id="inq-phone"
                   type="tel"
                   required
-                  placeholder="+91 9XXXXXXXXX"
+                  placeholder="9876543210"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                 />
@@ -278,42 +397,80 @@ export function InquiryModal({ programmes, initialProgramme, onClose }) {
                 </select>
               </div>
 
+              {!isDemo && (
+                <div
+                  className="form-field full"
+                  style={{
+                    background: '#f3faf5',
+                    border: '1px solid #b6dfc4',
+                    borderLeft: '4px solid #14833e',
+                    padding: '13px 15px',
+                    borderRadius: 4,
+                    fontSize: '0.83rem',
+                    color: '#1b3826',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontWeight: 700, marginBottom: 4 }}>
+                    <ShieldCheck size={16} color="#14833e" />
+                    Seat Booking via Cashfree • LMS Access at academy.genquantaa.com
+                  </div>
+                  Reserve your seat by paying the initial registration fee of{' '}
+                  <strong>₹{INITIAL_REGISTRATION_FEE_INR}</strong> online via Cashfree (UPI / Card /
+                  NetBanking), or request the detailed syllabus first on WhatsApp.
+                </div>
+              )}
+
+              {isDemo && (
+                <div
+                  className="form-field full"
+                  style={{
+                    background: 'var(--hbs-warm)',
+                    border: '1px solid var(--hbs-border)',
+                    padding: '12px 14px',
+                    borderRadius: 3,
+                    fontSize: '0.8rem',
+                    color: 'var(--hbs-slate)',
+                  }}
+                >
+                  <strong>Demo Session Details:</strong> Live Online on 12th Dec at 5:00 PM (IST),
+                  No Fee to Attend. You can register directly on the{' '}
+                  <a
+                    href={DEMO_REGISTRATION_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      color: 'var(--hbs-crimson)',
+                      fontWeight: 700,
+                      textDecoration: 'underline',
+                    }}
+                  >
+                    official Google Registration Form
+                  </a>
+                  .
+                </div>
+              )}
+
+              {paymentError && (
+                <div
+                  className="form-field full"
+                  style={{
+                    background: '#fdf2f4',
+                    border: '1px solid #ecc6cc',
+                    color: '#821424',
+                    padding: '10px 14px',
+                    borderRadius: 4,
+                    fontSize: '0.82rem',
+                  }}
+                >
+                  <strong>Payment Notice:</strong> {paymentError}
+                </div>
+              )}
+
               <div
                 className="form-field full"
-                style={{
-                  background: 'var(--hbs-warm)',
-                  border: '1px solid var(--hbs-border)',
-                  padding: '12px 14px',
-                  borderRadius: 3,
-                  fontSize: '0.8rem',
-                  color: 'var(--hbs-slate)',
-                }}
+                style={{ marginTop: 4, display: 'flex', gap: 10, flexWrap: 'wrap' }}
               >
                 {isDemo ? (
-                  <>
-                    <strong>Demo Session Details:</strong> Live Online on 12th Dec at 5:00 PM
-                    (IST), No Fee to Attend. You can also register directly on the{' '}
-                    <a
-                      href={DEMO_REGISTRATION_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{ color: 'var(--hbs-crimson)', fontWeight: 700, textDecoration: 'underline' }}
-                    >
-                      official Google Registration Form
-                    </a>
-                    .
-                  </>
-                ) : (
-                  <>
-                    <strong>Transparency Notice:</strong> Classroom live training in Hyderabad (9
-                    academic hours/day). Programme tuition shown ({chosen.feeFormatted} + 18% GST).
-                    Placement assistance does not guarantee employment.
-                  </>
-                )}
-              </div>
-
-              <div className="form-field full" style={{ marginTop: 4, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                {isDemo && (
                   <a
                     href={DEMO_REGISTRATION_URL}
                     target="_blank"
@@ -323,14 +480,125 @@ export function InquiryModal({ programmes, initialProgramme, onClose }) {
                     Open Official Demo Registration Form
                     <ExternalLink size={15} />
                   </a>
+                ) : (
+                  <button
+                    type="button"
+                    className="btn btn-crimson"
+                    disabled={paying}
+                    onClick={handleCashfreePayment}
+                  >
+                    {paying ? <Loader2 size={16} /> : <CreditCard size={16} />}
+                    {paying
+                      ? 'Connecting to Cashfree...'
+                      : `Pay ₹${INITIAL_REGISTRATION_FEE_INR} Registration Fee (Cashfree)`}
+                  </button>
                 )}
-                <button type="submit" className={isDemo ? 'btn btn-outline-dark' : 'btn btn-crimson'}>
-                  {isDemo
-                    ? 'Also Notify via WhatsApp'
-                    : 'Submit Syllabus & Admissions Request'}
+
+                <button type="submit" className="btn btn-whatsapp">
+                  <MessageCircle size={15} />
+                  {isDemo ? 'Also Notify via WhatsApp' : 'Send Inquiry on WhatsApp'}
                 </button>
               </div>
             </form>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function PaymentReturnModal({ orderId, onClose }) {
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [order, setOrder] = useState(null);
+
+  useEffect(() => {
+    if (!orderId) return;
+    let cancelled = false;
+
+    fetch(`/api/verify-order?order_id=${encodeURIComponent(orderId)}`)
+      .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Could not verify payment.');
+        if (!cancelled) setOrder(data);
+      })
+      .catch((err) => {
+        if (!cancelled) setError(err?.message || 'Verification failed.');
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [orderId]);
+
+  if (!orderId) return null;
+
+  return (
+    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Payment Verification">
+      <div className="modal-panel" style={{ maxWidth: 560 }}>
+        <div className="modal-header">
+          <div>
+            <div className="section-eyebrow" style={{ marginBottom: 2 }}>
+              Cashfree Payment Verification
+            </div>
+            <h3 style={{ fontSize: '1.3rem' }}>Registration Payment Status</h3>
+          </div>
+          <button type="button" className="modal-close-btn" onClick={onClose} aria-label="Close">
+            <X size={18} />
+          </button>
+        </div>
+
+        <div className="modal-body" style={{ textAlign: 'center' }}>
+          {loading ? (
+            <div style={{ padding: '24px 0' }}>
+              <Loader2 size={34} color="#a51c30" style={{ marginBottom: 10 }} />
+              <p>Verifying payment for order <strong>{orderId}</strong>...</p>
+            </div>
+          ) : error ? (
+            <div style={{ padding: '16px 0' }}>
+              <AlertCircle size={38} color="#a51c30" style={{ marginBottom: 10 }} />
+              <p style={{ color: '#821424', marginBottom: 16 }}>{error}</p>
+              <a
+                href={WHATSAPP_CONFIG.chatUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-whatsapp"
+              >
+                <MessageCircle size={15} /> Contact Support on WhatsApp
+              </a>
+            </div>
+          ) : (
+            <div style={{ padding: '12px 0' }}>
+              {order?.paid ? (
+                <CheckCircle2 size={46} color="#14833e" style={{ marginBottom: 10 }} />
+              ) : (
+                <AlertCircle size={46} color="#b4822c" style={{ marginBottom: 10 }} />
+              )}
+              <h4 style={{ fontSize: '1.25rem', marginBottom: 8 }}>
+                {order?.paid ? 'Registration Payment Successful' : `Order Status: ${order?.order_status}`}
+              </h4>
+              <p style={{ fontSize: '0.92rem', color: 'var(--hbs-slate)', marginBottom: 18 }}>
+                Order ID: <strong>{order?.order_id}</strong> • Amount:{' '}
+                <strong>₹{order?.order_amount} {order?.order_currency}</strong>
+              </p>
+              <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
+                <a
+                  href={LMS_PORTAL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-crimson"
+                >
+                  Open Vitalis LMS ({LMS_PORTAL_URL.replace('https://', '').replace('/', '')})
+                  <ExternalLink size={15} />
+                </a>
+                <button type="button" className="btn btn-outline-dark" onClick={onClose}>
+                  Close
+                </button>
+              </div>
+            </div>
           )}
         </div>
       </div>

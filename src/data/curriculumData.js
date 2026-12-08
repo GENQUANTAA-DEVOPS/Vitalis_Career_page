@@ -1,6 +1,9 @@
 export const DEMO_REGISTRATION_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSdWaxJODHX8ryTuZ9pOW93irp3w_xoN3jNmZncTo0rpCv8YdA/viewform';
 
+export const LMS_PORTAL_URL = 'https://academy.genquantaa.com/';
+export const INITIAL_REGISTRATION_FEE_INR = 1200;
+
 export const WHATSAPP_CONFIG = {
   numberRaw: '917036955133',
   numberDisplay: '+91 7036955133',

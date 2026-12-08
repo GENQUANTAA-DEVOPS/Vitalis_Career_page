@@ -77,7 +77,7 @@ export default function Header({ onOpenInquiry, activeSection }) {
               className="btn btn-crimson btn-sm"
               onClick={() => onOpenInquiry(null)}
             >
-              Request Syllabus / Apply
+              Enroll · ₹1,200 Reg.
               <ArrowUpRight size={15} />
             </button>
           </div>

@@ -10,7 +10,7 @@ import ToolsShowcase from './components/ToolsShowcase';
 import AcademicFrameworkSection from './components/AcademicFrameworkSection';
 import DemoRegisterBanner from './components/DemoRegisterBanner';
 import { DemoWelcomeModal, FloatingScrollDemoCard, FloatingWhatsAppButton } from './components/DemoPopupWidgets';
-import { CompareModal, InquiryModal } from './components/Modals';
+import { CompareModal, InquiryModal, PaymentReturnModal } from './components/Modals';
 
 export default function App() {
   const [trackFilter, setTrackFilter] = useState('all');
@@ -23,8 +23,17 @@ export default function App() {
   const [inquiryProgramme, setInquiryProgramme] = useState(undefined);
   const [activeSection, setActiveSection] = useState('overview');
   const [showWelcomePopup, setShowWelcomePopup] = useState(false);
+  const [returnOrderId, setReturnOrderId] = useState('');
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const oid = params.get('order_id');
+    if (oid) {
+      setReturnOrderId(oid);
+      const cleanUrl = window.location.pathname + window.location.hash;
+      window.history.replaceState({}, document.title, cleanUrl);
+      return;
+    }
     const timer = setTimeout(() => {
       setShowWelcomePopup(true);
     }, 900);
@@ -278,6 +287,11 @@ export default function App() {
 
       <FloatingScrollDemoCard hasCompareBar={compareIds.length > 0} />
       <FloatingWhatsAppButton />
+
+      <PaymentReturnModal
+        orderId={returnOrderId}
+        onClose={() => setReturnOrderId('')}
+      />
     </div>
   );
 }

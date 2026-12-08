@@ -76,9 +76,19 @@ npm run build
 npm run preview
 ```
 
-## Deploying to Vercel
-`vercel.json` is pre-configured for Vite (`framework: "vite"`, `buildCommand: "npm run build"`, `outputDirectory: "dist"`, and SPA rewrites to `/index.html`).
+## Deploying to Vercel & Cashfree Payment Setup
+`vercel.json` is configured for Vite (`framework: "vite"`, `buildCommand: "npm run build"`, `outputDirectory: "dist"`, and SPA rewrites that keep `/api/*` routed to Vercel Serverless Functions).
 
 1. Import this GitHub repository in the [Vercel Dashboard](https://vercel.com/new).
-2. Keep the root directory as `./` — Vercel will auto-detect `vercel.json`.
+2. Add the following **Environment Variables** in **Vercel Project Settings → Environment Variables** (never commit your secret key to GitHub):
+   - `CASHFREE_APP_ID`: Your Cashfree App ID
+   - `CASHFREE_SECRET_KEY`: Your Cashfree Secret Key
+   - `CASHFREE_ENV`: `production` *(or `sandbox` for testing)*
+   - `REGISTRATION_AMOUNT_INR`: `1200` *(initial registration amount enforced server-side; set to `1416` if collecting ₹1,200 + 18% GST)*
 3. Click **Deploy**.
+4. Once payment succeeds, learners receive a verified receipt linking directly to the VITALIS LMS portal at `https://academy.genquantaa.com/` (plus optional WhatsApp receipt confirmation to `+91 7036955133`).
+
+To test both the SPA and `/api/*` Cashfree endpoints locally before pushing:
+```bash
+vercel dev
+```
