@@ -1,5 +1,6 @@
 import React from 'react';
 import { Search, Clock, BookOpen, ArrowRight, CheckSquare, Square, Layers } from 'lucide-react';
+import { INITIAL_REGISTRATION_FEE_INR } from '../data/curriculumData';
 import { ScrollReveal } from './ScrollReveal';
 
 export default function ProgramCatalog({
@@ -14,6 +15,7 @@ export default function ProgramCatalog({
   sortBy,
   setSortBy,
   onSelectProgramme,
+  onPreRegister,
   compareIds,
   onToggleCompare,
   onOpenCompare,
@@ -222,14 +224,23 @@ export default function ProgramCatalog({
                       <span>Compare</span>
                     </label>
 
-                    <button
-                      type="button"
-                      className="btn btn-crimson btn-sm"
-                      onClick={() => onSelectProgramme(prog.id)}
-                    >
-                      Inspect Syllabus
-                      <ArrowRight size={14} />
-                    </button>
+                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                      <button
+                        type="button"
+                        className="btn btn-outline-dark btn-sm"
+                        onClick={() => onSelectProgramme(prog.id)}
+                      >
+                        Syllabus
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-crimson btn-sm"
+                        onClick={() => onPreRegister(prog)}
+                      >
+                        Pre-Register (₹{INITIAL_REGISTRATION_FEE_INR})
+                        <ArrowRight size={14} />
+                      </button>
+                    </div>
                   </div>
                 </ScrollReveal>
               );

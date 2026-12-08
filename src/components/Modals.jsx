@@ -245,12 +245,12 @@ export function InquiryModal({ programmes, initialProgramme, onClose }) {
         <div className="modal-header">
           <div>
             <div className="section-eyebrow" style={{ marginBottom: 2 }}>
-              {isDemo ? 'Live Online Event • 12th Dec, 5:00 PM IST' : 'VITALIS Admissions & LMS Portal'}
+              {isDemo ? 'Live Online Event • 12th Dec, 5:00 PM IST' : 'VITALIS Cohort Pre-Registration • Hyderabad'}
             </div>
             <h3 style={{ fontSize: '1.35rem' }}>
               {isDemo
                 ? 'Register for Demo Session on AI in Healthcare'
-                : `Enroll (₹${INITIAL_REGISTRATION_FEE_INR} Registration) or Request Syllabus`}
+                : `Pre-Register Seat (₹${INITIAL_REGISTRATION_FEE_INR} via Cashfree)`}
             </h3>
           </div>
           <button type="button" className="modal-close-btn" onClick={onClose} aria-label="Close">
@@ -412,11 +412,12 @@ export function InquiryModal({ programmes, initialProgramme, onClose }) {
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontWeight: 700, marginBottom: 4 }}>
                     <ShieldCheck size={16} color="#14833e" />
-                    Seat Booking via Cashfree • LMS Access at academy.genquantaa.com
+                    Pre-Registration Seat Booking (₹{INITIAL_REGISTRATION_FEE_INR}) • Cashfree + LMS
                   </div>
-                  Reserve your seat by paying the initial registration fee of{' '}
-                  <strong>₹{INITIAL_REGISTRATION_FEE_INR}</strong> online via Cashfree (UPI / Card /
-                  NetBanking), or request the detailed syllabus first on WhatsApp.
+                  Complete your pre-registration by paying the minimum initial registration amount
+                  of <strong>₹{INITIAL_REGISTRATION_FEE_INR}</strong> via Cashfree (adjusted toward
+                  cohort admission; after verification you proceed to{' '}
+                  <strong>academy.genquantaa.com</strong>).
                 </div>
               )}
 
@@ -490,7 +491,7 @@ export function InquiryModal({ programmes, initialProgramme, onClose }) {
                     {paying ? <Loader2 size={16} /> : <CreditCard size={16} />}
                     {paying
                       ? 'Connecting to Cashfree...'
-                      : `Pay ₹${INITIAL_REGISTRATION_FEE_INR} Registration Fee (Cashfree)`}
+                      : `Pay ₹${INITIAL_REGISTRATION_FEE_INR} & Pre-Register Seat`}
                   </button>
                 )}
 

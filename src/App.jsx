@@ -125,7 +125,7 @@ export default function App() {
       />
 
       <main>
-        <HeroSection onOpenInquiry={(prog) => setInquiryProgramme(prog)} />
+        <HeroSection onPreRegister={() => setInquiryProgramme(null)} />
 
         <LearningPillars />
 
@@ -141,6 +141,7 @@ export default function App() {
           sortBy={sortBy}
           setSortBy={setSortBy}
           onSelectProgramme={handleSelectProgramme}
+          onPreRegister={(prog) => setInquiryProgramme(prog)}
           compareIds={compareIds}
           onToggleCompare={handleToggleCompare}
           onOpenCompare={() => setIsCompareOpen(true)}

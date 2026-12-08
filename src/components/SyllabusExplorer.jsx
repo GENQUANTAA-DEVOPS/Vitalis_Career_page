@@ -193,7 +193,7 @@ export default function SyllabusExplorer({
                   className="btn btn-crimson btn-sm"
                   onClick={() => onOpenInquiry(activeProgramme)}
                 >
-                  Inquire / Apply for Track 0{activeProgramme.id}
+                  Pre-Register Track 0{activeProgramme.id} (₹1,200)
                   <ArrowUpRight size={15} />
                 </button>
               </div>

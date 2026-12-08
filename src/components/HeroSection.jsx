@@ -11,11 +11,17 @@ import {
   CheckCircle2,
   Calendar,
   MessageCircle,
+  CreditCard,
 } from 'lucide-react';
-import { INSTITUTION_INFO, DEMO_REGISTRATION_URL, WHATSAPP_CONFIG } from '../data/curriculumData';
+import {
+  INSTITUTION_INFO,
+  DEMO_REGISTRATION_URL,
+  WHATSAPP_CONFIG,
+  INITIAL_REGISTRATION_FEE_INR,
+} from '../data/curriculumData';
 import { AnimatedNumber } from './ScrollReveal';
 
-export default function HeroSection() {
+export default function HeroSection({ onPreRegister }) {
   const keyFacts = [
     {
       icon: <BookOpen size={14} />,
@@ -83,13 +89,21 @@ export default function HeroSection() {
               </div>
 
               <div className="hero-cta-row">
-                <a href="#catalog" className="btn btn-crimson">
+                <button
+                  type="button"
+                  className="btn btn-crimson"
+                  onClick={onPreRegister}
+                >
+                  <CreditCard size={16} />
+                  Pre-Register Seat (₹{INITIAL_REGISTRATION_FEE_INR})
+                </button>
+                <a href="#catalog" className="btn btn-outline-light">
                   Explore All 9 Programmes
                   <ArrowRight size={16} />
                 </a>
                 <a href="#syllabus" className="btn btn-outline-light">
                   <FileText size={16} />
-                  Inspect Module Syllabus
+                  Inspect Syllabus
                 </a>
                 <a
                   href={DEMO_REGISTRATION_URL}
@@ -98,7 +112,7 @@ export default function HeroSection() {
                   className="btn btn-outline-light"
                 >
                   <Calendar size={16} />
-                  Register for 12th Dec Demo
+                  Free 12th Dec Demo
                 </a>
                 <a
                   href={WHATSAPP_CONFIG.chatUrl}

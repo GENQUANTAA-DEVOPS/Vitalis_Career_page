@@ -77,7 +77,7 @@ export default function Header({ onOpenInquiry, activeSection }) {
               className="btn btn-crimson btn-sm"
               onClick={() => onOpenInquiry(null)}
             >
-              Enroll · ₹1,200 Reg.
+              Pre-Register • ₹1,200
               <ArrowUpRight size={15} />
             </button>
           </div>
