@@ -7,6 +7,8 @@ import {
   Sparkles,
   CheckCircle2,
   ArrowUpRight,
+  GraduationCap,
+  ShieldCheck,
 } from "lucide-react";
 import { JobPosting } from "@/lib/types";
 
@@ -48,6 +50,11 @@ export function JobApplyDrawer({ job, onClose }: JobApplyDrawerProps) {
                     <span className="rounded-md bg-[#F4F4F5] px-2 py-0.5 text-[11px] font-semibold text-[#26262A]">
                       {job.department}
                     </span>
+                    {job.track && (
+                      <span className="rounded-md border border-[#E4E4E7] bg-white px-2 py-0.5 text-[11px] font-medium text-[#52525B]">
+                        {job.track}
+                      </span>
+                    )}
                     {job.isHiringDrive && (
                       <span className="inline-flex items-center gap-1 rounded-full border border-[#F3C4C9] bg-[#FDF2F3] px-2.5 py-0.5 text-[11px] font-semibold text-[#A60D1E]">
                         <Sparkles className="h-3 w-3 text-[#A60D1E]" />
@@ -88,6 +95,26 @@ export function JobApplyDrawer({ job, onClose }: JobApplyDrawerProps) {
                 transition={{ duration: 0.25, ease: EASE }}
                 className="space-y-6"
               >
+                {(job.qualification || job.licensingNote) && (
+                  <div className="space-y-2 rounded-2xl border border-[#F3C4C9] bg-[#FDF2F3]/60 p-4">
+                    {job.qualification && (
+                      <div className="flex items-start gap-2 text-xs">
+                        <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-[#A60D1E]" />
+                        <div>
+                          <span className="font-semibold text-[#1F2024]">Required Qualification: </span>
+                          <span className="text-[#52525B]">{job.qualification}</span>
+                        </div>
+                      </div>
+                    )}
+                    {job.licensingNote && (
+                      <div className="flex items-start gap-2 text-xs">
+                        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#A60D1E]" />
+                        <span className="font-medium text-[#A60D1E]">{job.licensingNote}</span>
+                      </div>
+                    )}
+                  </div>
+                )}
+
                 <div>
                   <h3 className="font-display text-sm font-semibold uppercase tracking-wide text-[#71717A]">
                     Role Overview

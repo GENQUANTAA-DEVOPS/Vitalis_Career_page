@@ -1,16 +1,30 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, Briefcase, Sparkles } from "lucide-react";
-import { Department, EmploymentType, JobPosting, WorkMode } from "@/lib/types";
+import {
+  Department,
+  EmploymentType,
+  JobPosting,
+  RecruitmentTrack,
+  WorkMode,
+} from "@/lib/types";
 import { useJobs } from "@/context/JobsContext";
 
 const DEPARTMENTS: Department[] = [
-  "Healthcare AI",
-  "Engineering",
-  "Data & Analytics",
-  "Medical IoT",
-  "Cloud & Security",
-  "Operations",
+  "Medical & Doctors",
+  "Nursing Workforce",
+  "Diagnostics & Lab",
+  "Pharmacy",
+  "Clinic & Hospital Ops",
+  "Healthcare AI & Tech",
+  "Home & Support Care",
+];
+
+const TRACKS: RecruitmentTrack[] = [
+  "CuraQuantis Clinics",
+  "CuraQuantis AI & Tech",
+  "Partner Hospitals",
+  "Vitalis Graduate Pipeline",
 ];
 
 const WORK_MODES: WorkMode[] = ["Hybrid", "On-site", "Remote"];
@@ -27,7 +41,9 @@ export function PostJobModal({ isOpen, editingJob, onClose, onSaved }: PostJobMo
   const { createJob, updateJob } = useJobs();
 
   const [title, setTitle] = useState("");
-  const [department, setDepartment] = useState<Department>("Healthcare AI");
+  const [department, setDepartment] = useState<Department>("Healthcare AI & Tech");
+  const [track, setTrack] = useState<RecruitmentTrack>("CuraQuantis Clinics");
+  const [qualification, setQualification] = useState("");
   const [location, setLocation] = useState("Hyderabad");
   const [workMode, setWorkMode] = useState<WorkMode>("Hybrid");
   const [employmentType, setEmploymentType] = useState<EmploymentType>("Full-time");
@@ -42,6 +58,8 @@ export function PostJobModal({ isOpen, editingJob, onClose, onSaved }: PostJobMo
     if (editingJob) {
       setTitle(editingJob.title);
       setDepartment(editingJob.department);
+      setTrack(editingJob.track || "CuraQuantis Clinics");
+      setQualification(editingJob.qualification || "");
       setLocation(editingJob.location);
       setWorkMode(editingJob.workMode);
       setEmploymentType(editingJob.employmentType);
@@ -53,7 +71,9 @@ export function PostJobModal({ isOpen, editingJob, onClose, onSaved }: PostJobMo
       setResponsibilitiesInput(editingJob.responsibilities.join("\n"));
     } else {
       setTitle("");
-      setDepartment("Healthcare AI");
+      setDepartment("Healthcare AI & Tech");
+      setTrack("CuraQuantis Clinics");
+      setQualification("");
       setLocation("Hyderabad");
       setWorkMode("Hybrid");
       setEmploymentType("Full-time");
@@ -84,6 +104,8 @@ export function PostJobModal({ isOpen, editingJob, onClose, onSaved }: PostJobMo
       updateJob(editingJob.id, {
         title: title.trim(),
         department,
+        track,
+        qualification: qualification.trim() || editingJob.qualification,
         location: location.trim() || "Hyderabad",
         workMode,
         employmentType,
@@ -100,6 +122,8 @@ export function PostJobModal({ isOpen, editingJob, onClose, onSaved }: PostJobMo
       const created = createJob({
         title,
         department,
+        track,
+        qualification,
         location,
         workMode,
         employmentType,
@@ -109,7 +133,7 @@ export function PostJobModal({ isOpen, editingJob, onClose, onSaved }: PostJobMo
         skills,
         description:
           description.trim() ||
-          `Join Vitalis Workforce's ${department} team to build reliable healthcare technology and AI workflows.`,
+          `Join Vitalis Workforce's ${department} division to support CuraQuantis & partner healthcare institutions.`,
         responsibilities,
       });
       onSaved?.(`Published "${created.title}" (${created.id}) to live Careers page.`);
@@ -172,7 +196,7 @@ export function PostJobModal({ isOpen, editingJob, onClose, onSaved }: PostJobMo
                     type="text"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    placeholder="e.g., Clinical NLP Engineer"
+                    placeholder="e.g., General Physician / AI Engineer"
                     className="w-full rounded-xl border border-[#E4E4E7] bg-[#F5F5F7] px-3.5 py-2.5 text-sm text-[#1F2024] outline-none focus:border-[#A60D1E] focus:bg-white"
                   />
                 </div>
@@ -191,6 +215,37 @@ export function PostJobModal({ isOpen, editingJob, onClose, onSaved }: PostJobMo
                       </option>
                     ))}
                   </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1.5 block text-xs font-medium text-[#52525B]">
+                    Sourcing Track
+                  </label>
+                  <select
+                    value={track}
+                    onChange={(e) => setTrack(e.target.value as RecruitmentTrack)}
+                    className="w-full rounded-xl border border-[#E4E4E7] bg-[#F5F5F7] px-3.5 py-2.5 text-sm text-[#1F2024] outline-none focus:border-[#A60D1E] focus:bg-white"
+                  >
+                    {TRACKS.map((t) => (
+                      <option key={t} value={t}>
+                        {t}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="mb-1.5 block text-xs font-medium text-[#52525B]">
+                    Required Qualification
+                  </label>
+                  <input
+                    type="text"
+                    value={qualification}
+                    onChange={(e) => setQualification(e.target.value)}
+                    placeholder="e.g., MBBS / B.Sc. Nursing / B.Tech CSE"
+                    className="w-full rounded-xl border border-[#E4E4E7] bg-[#F5F5F7] px-3.5 py-2.5 text-sm text-[#1F2024] outline-none focus:border-[#A60D1E] focus:bg-white"
+                  />
                 </div>
               </div>
 
@@ -302,7 +357,7 @@ export function PostJobModal({ isOpen, editingJob, onClose, onSaved }: PostJobMo
                   rows={3}
                   value={responsibilitiesInput}
                   onChange={(e) => setResponsibilitiesInput(e.target.value)}
-                  placeholder={"Build scalable clinical APIs\nCollaborate with AI screening leads"}
+                  placeholder={"Conduct OPD consultations\nMaintain accurate EHR documentation"}
                   className="w-full rounded-xl border border-[#E4E4E7] bg-[#F5F5F7] px-3.5 py-2.5 text-sm text-[#1F2024] outline-none focus:border-[#A60D1E] focus:bg-white"
                 />
               </div>

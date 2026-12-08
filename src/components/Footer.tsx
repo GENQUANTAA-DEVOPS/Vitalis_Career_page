@@ -17,7 +17,7 @@ export function Footer() {
             </p>
             <div className="mt-4 inline-flex items-center gap-1.5 rounded-xl border border-[#E4E4E7] bg-white px-3 py-1.5 text-xs font-medium text-[#1F2024]">
               <MapPin className="h-3.5 w-3.5 text-[#A60D1E]" />
-              <span>Hyderabad &amp; Remote</span>
+              <span>Hyderabad • Bengaluru • Chennai • Remote</span>
             </div>
           </div>
 

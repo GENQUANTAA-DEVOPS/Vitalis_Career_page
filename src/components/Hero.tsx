@@ -43,7 +43,7 @@ export function Hero({
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#A60D1E] opacity-75" />
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#A60D1E]" />
             </span>
-            <span>We&apos;re Hiring • Hyderabad &amp; Remote</span>
+            <span>We&apos;re Hiring • Hyderabad, Bengaluru, Chennai &amp; Remote</span>
           </motion.div>
 
           <motion.h1
@@ -65,8 +65,8 @@ export function Hero({
             transition={{ duration: 0.4, delay: 0.12, ease: EASE }}
             className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#52525B] sm:text-lg"
           >
-            Explore open roles and active hiring drives. Fast, transparent applications powered by
-            our internal AI Calling Agent and HR OS.
+            Explore clinical, nursing, diagnostic, hospital operations, and healthcare AI roles
+            across CuraQuantis AI Healthcare Clinics and partner multispecialty hospitals.
           </motion.p>
         </div>
 
@@ -83,7 +83,7 @@ export function Hero({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Search by role, skill, or keyword..."
+                placeholder="Search by role, MBBS, GNM, FHIR, Python..."
                 aria-label="Search roles"
                 className="w-full bg-transparent text-sm text-[#1F2024] placeholder:text-[#71717A] focus:outline-none"
               />
@@ -100,6 +100,7 @@ export function Hero({
                 <option value="All Locations">All Locations</option>
                 <option value="Hyderabad">Hyderabad</option>
                 <option value="Bengaluru">Bengaluru</option>
+                <option value="Chennai">Chennai</option>
                 <option value="Remote">Remote</option>
               </select>
             </div>
@@ -114,6 +115,7 @@ export function Hero({
               >
                 <option value="All Types">All Types</option>
                 <option value="Full-time">Full-time</option>
+                <option value="Contract">Contract</option>
                 <option value="Internship">Internship</option>
                 <option value="Hiring Drive">Hiring Drive</option>
               </select>
