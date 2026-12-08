@@ -10,13 +10,16 @@ import {
   WorkMode,
 } from "@/lib/types";
 
-const JOBS_STORAGE_KEY = "vitalis_careers_jobs_v1";
-const APPLICANTS_STORAGE_KEY = "vitalis_careers_applicants_v1";
+const JOBS_STORAGE_KEY = "vitalis_careers_jobs_v2";
+const APPLICANTS_STORAGE_KEY = "vitalis_careers_applicants_v2";
 const ADMIN_AUTH_KEY = "vitalis_careers_admin_auth_v1";
 
 export interface JobInputPayload {
   title: string;
   department: Department;
+  track?: JobPosting["track"];
+  qualification?: string;
+  licensingNote?: string;
   location: string;
   workMode: WorkMode;
   employmentType: EmploymentType;
@@ -179,6 +182,9 @@ export function JobsProvider({ children }: { children: React.ReactNode }) {
       id: `VIT-JOB-${randomNum}`,
       title: payload.title.trim(),
       department: payload.department,
+      track: payload.track || "CuraQuantis Clinics",
+      qualification: payload.qualification?.trim() || undefined,
+      licensingNote: payload.licensingNote?.trim() || undefined,
       location: payload.location.trim() || "Hyderabad",
       workMode: payload.workMode,
       employmentType: payload.employmentType,
