@@ -70,6 +70,14 @@ export default function Header({ onOpenInquiry, onOpenLead, activeSection }) {
           <div className="header-actions">
             <button
               type="button"
+              className="btn btn-crimson btn-sm"
+              onClick={() => onOpenInquiry(null)}
+            >
+              Apply Now: Pay Screening Fee
+              <ArrowUpRight size={15} />
+            </button>
+            <button
+              type="button"
               className="btn btn-outline-dark btn-sm"
               onClick={() => onOpenLead('brochure')}
             >
@@ -83,14 +91,6 @@ export default function Header({ onOpenInquiry, onOpenLead, activeSection }) {
             >
               <PhoneCall size={14} />
               Visit or Consult Us
-            </button>
-            <button
-              type="button"
-              className="btn btn-crimson btn-sm"
-              onClick={() => onOpenInquiry(null)}
-            >
-              Apply Now: Pay Screening Fee
-              <ArrowUpRight size={15} />
             </button>
           </div>
         </div>
@@ -113,18 +113,18 @@ export default function Header({ onOpenInquiry, onOpenLead, activeSection }) {
           <div className="subnav-cta">
             <button
               type="button"
+              className="btn btn-crimson btn-sm"
+              onClick={() => onOpenInquiry(null)}
+            >
+              Apply Now: Pay Screening Fee
+            </button>
+            <button
+              type="button"
               className="btn btn-outline-dark btn-sm subnav-brochure-btn"
               onClick={() => onOpenLead('brochure')}
             >
               <Download size={14} />
               Brochure
-            </button>
-            <button
-              type="button"
-              className="btn btn-crimson btn-sm"
-              onClick={() => onOpenInquiry(null)}
-            >
-              Apply Now: Pay Screening Fee
             </button>
           </div>
         </div>
