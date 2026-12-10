@@ -20,7 +20,6 @@ export default function SiteHeader({ onOpenInquiry, onOpenLead }) {
   const navLinks = [
     { to: '/', label: 'Home', end: true },
     { to: '/about', label: 'About Us' },
-    { to: '/services/hr', label: 'HR Services' },
     { to: '/services/healthcare-recruitment', label: 'Recruitment' },
     { to: '/academy', label: 'Academy' },
     { to: '/careers', label: 'Careers' },

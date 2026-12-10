@@ -54,9 +54,6 @@ export default function SiteFooter() {
                 <Link to="/about">About VITALIS-GENQUANTAA</Link>
               </li>
               <li>
-                <Link to="/services/hr">HR Consulting &amp; Outsourcing</Link>
-              </li>
-              <li>
                 <Link to="/services/healthcare-recruitment">
                   Recruitment &amp; Employer Solutions
                 </Link>

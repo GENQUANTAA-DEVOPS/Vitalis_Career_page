@@ -3,7 +3,7 @@ export const CORPORATE_INFO = {
   taglineBanner: 'PEOPLE • HEALTHCARE • TECHNOLOGY',
   heroHeadline: 'Empowering Healthcare. Connecting Talent. Transforming Careers.',
   heroSubheadline:
-    'End-to-End HR Services | Healthcare Recruitment & Staffing | Career Development Academy',
+    'Healthcare Recruitment & Employer Solutions | Career Development Academy',
   heroLead:
     'We bring healthcare organizations, skilled professionals and technology together through integrated workforce solutions, strategic HR services and career development initiatives.',
   pillarsBadges: ['Healthcare Focused', 'People Centric', 'Technology Driven'],
@@ -32,26 +32,11 @@ export const WHO_WE_ARE = {
 
 export const SERVICES_LIST = [
   {
-    id: 'hr',
-    route: '/services/hr',
-    title: 'End-to-End HR Services',
-    summary:
-      'Comprehensive HR solutions that help organizations build, manage and retain high-performing teams.',
-    items: [
-      'HR consulting and outsourcing',
-      'Payroll and HR operations',
-      'HR policies and compliance support',
-      'Employee engagement',
-      'Performance management',
-    ],
-    ctaLabel: 'Explore HR Solutions',
-  },
-  {
     id: 'healthcare-recruitment',
     route: '/services/healthcare-recruitment',
     title: 'Recruitment & Employer Solutions',
     summary:
-      'Connecting hospitals, clinics, diagnostic centres, and healthcare enterprises with qualified clinical, non-medical, and digital talent.',
+      'Connecting hospitals, clinics, diagnostic centres, and healthcare enterprises with qualified clinical, non-medical, and digital talent alongside workforce support.',
     items: [
       'Doctors and specialists',
       'Nurses and nursing staff',
@@ -102,9 +87,9 @@ export const WHO_WE_SERVE = [
   {
     title: 'For Corporate & HR Teams',
     description:
-      'We provide end-to-end HR consulting, payroll operations, compliance support, and workforce solutions to help organizations grow.',
-    route: '/services/hr',
-    cta: 'Explore HR Services',
+      'We provide dedicated healthcare staffing, workforce operations, and employer recruitment partnerships to help organizations grow.',
+    route: '/services/healthcare-recruitment#employer-registration',
+    cta: 'Partner With Us',
   },
 ];
 

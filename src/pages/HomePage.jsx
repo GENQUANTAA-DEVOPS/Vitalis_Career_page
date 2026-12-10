@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  Briefcase,
   Stethoscope,
   GraduationCap,
   Building2,
@@ -32,7 +31,6 @@ import { WHATSAPP_CONFIG } from '../data/curriculumData';
 import { ScrollReveal } from '../components/ScrollReveal';
 
 const SERVICE_ICONS = {
-  hr: <Briefcase size={22} />,
   'healthcare-recruitment': <Stethoscope size={22} />,
   'career-development': <GraduationCap size={22} />,
 };
@@ -198,12 +196,12 @@ export default function HomePage({ onOpenInquiry, onOpenLead }) {
             <div className="section-eyebrow">2. Our Services</div>
             <h2 className="section-title">Integrated Workforce &amp; Technology Pillars</h2>
             <p className="section-desc">
-              Three integrated divisions operating under one roof to empower healthcare
+              Two specialized divisions operating under one roof to empower healthcare
               organizations, clinical professionals, and career aspirants.
             </p>
           </ScrollReveal>
 
-          <div className="corp-three-grid">
+          <div className="corp-services-grid">
             {SERVICES_LIST.map((srv, idx) => (
               <ScrollReveal
                 key={srv.id}

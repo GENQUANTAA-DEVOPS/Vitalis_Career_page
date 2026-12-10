@@ -31,11 +31,6 @@ const ROUTE_SEO = {
     description:
       'Learn how VITALIS-GENQUANTAA bridges hospitals, healthcare professionals, and emerging technology across India from T-Hub, Hyderabad.',
   },
-  '/services/hr': {
-    title: 'End-to-End HR Services & Outsourcing | VITALIS-GENQUANTAA',
-    description:
-      'HR consulting, payroll operations, policy compliance, employee engagement, and performance management tailored for healthcare institutions and enterprises.',
-  },
   '/services/healthcare-recruitment': {
     title: 'Recruitment & Employer Solutions | VITALIS-GENQUANTAA',
     description:
@@ -143,6 +138,10 @@ export default function App() {
         <Route
           path="/about"
           element={<AboutPage onOpenLead={(mode) => setLeadModalMode(mode)} />}
+        />
+        <Route
+          path="/services/hr"
+          element={<Navigate to="/services/healthcare-recruitment#employer-registration" replace />}
         />
         <Route
           path="/services/ai-it"

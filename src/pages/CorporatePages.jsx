@@ -17,7 +17,6 @@ import {
   CORPORATE_INFO,
   WHO_WE_ARE,
   SERVICES_LIST,
-  WHY_CHOOSE_US,
   OUR_APPROACH,
   VISION_MISSION,
 } from '../data/corporateData';
@@ -188,22 +187,6 @@ export function ServiceDetailPage({ onOpenLead }) {
               </div>
               <Link to="/careers" className="btn btn-crimson">
                 Explore Open Careers <ArrowRight size={16} />
-              </Link>
-            </div>
-          )}
-
-          {service.id === 'hr' && (
-            <div className="corp-highlight-box">
-              <div>
-                <h3 style={{ fontSize: '1.3rem', marginBottom: 6 }}>
-                  Why Organizations Choose VITALIS-GENQUANTAA HR Outsourcing
-                </h3>
-                <p style={{ fontSize: '0.92rem', color: 'var(--hbs-slate)' }}>
-                  {WHY_CHOOSE_US[0].description} {WHY_CHOOSE_US[1].description}
-                </p>
-              </div>
-              <Link to="/services/healthcare-recruitment#employer-registration" className="btn btn-crimson">
-                Request HR Proposal <ArrowRight size={16} />
               </Link>
             </div>
           )}
@@ -492,10 +475,9 @@ export function ContactPage() {
                 orgPlaceholder: 'Optional',
                 selectLabel: 'Enquiry Department',
                 options: [
-                  'End-to-End HR Services',
                   'Healthcare Recruitment & Staffing',
-                  'Career Development Academy Admissions',
                   'Employer / Hospital Partnership',
+                  'Career Development Academy Admissions',
                 ],
                 msgPlaceholder: 'How can VITALIS-GENQUANTAA help you?',
                 submitLabel: 'Send Enquiry',
