@@ -42,6 +42,8 @@ app.http('create-order', {
       ).trim();
       const programmeId = String(body?.programmeId || '1').trim();
       const background = String(body?.background || '').trim();
+      const ageGroup = String(body?.ageGroup || '').trim();
+      const referralCode = String(body?.referralCode || '').trim();
 
       if (!name || !email || phone.length !== 10) {
         return {
@@ -75,7 +77,7 @@ app.http('create-order', {
         order_id: orderId,
         order_amount: orderAmount,
         order_currency: 'INR',
-        order_note: `Pre-Registration: ${programmeTitle} (${background || 'Applicant'})`.slice(
+        order_note: `Pre-Reg: ${programmeTitle} | ${background || 'Applicant'}${ageGroup ? ` | Age ${ageGroup}` : ''}${referralCode ? ` | Ref: ${referralCode}` : ''}`.slice(
           0,
           200,
         ),
@@ -91,6 +93,7 @@ app.http('create-order', {
         order_tags: {
           programme_id: programmeId.slice(0, 40),
           source: 'vitalis-azure-swa',
+          ...(referralCode ? { referral_code: referralCode.slice(0, 40) } : {}),
         },
       };
 
