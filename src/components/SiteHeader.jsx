@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { CORPORATE_INFO } from '../data/corporateData';
 import { WHATSAPP_CONFIG } from '../data/curriculumData';
+import { ScrollProgressBar } from './ScrollReveal';
 
 export default function SiteHeader({ onOpenInquiry, onOpenLead }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -66,6 +67,7 @@ export default function SiteHeader({ onOpenInquiry, onOpenLead }) {
       </div>
 
       <header className="site-header corporate-header">
+        <ScrollProgressBar />
         <div className="container corp-header-top">
           <Link to="/" className="brand-lockup" aria-label="VITALIS-GENQUANTAA Home">
             <img

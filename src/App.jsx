@@ -21,10 +21,66 @@ import {
   LeadCaptureModal,
 } from './components/Modals';
 
+const ROUTE_SEO = {
+  '/': {
+    title: 'VITALIS-GENQUANTAA | Healthcare HR, Recruitment, Career Academy & AI Solutions',
+    description:
+      'Empowering Healthcare. Connecting Talent. Transforming Careers. End-to-End HR Services, Healthcare Recruitment, Career Development Academy, and AI & IT Solutions at T-Hub, Hyderabad.',
+  },
+  '/about': {
+    title: 'About VITALIS-GENQUANTAA | Vision, Mission & Approach',
+    description:
+      'Learn how VITALIS-GENQUANTAA bridges hospitals, healthcare professionals, and emerging technology across India from T-Hub, Hyderabad.',
+  },
+  '/services/hr': {
+    title: 'End-to-End HR Services & Outsourcing | VITALIS-GENQUANTAA',
+    description:
+      'HR consulting, payroll operations, policy compliance, employee engagement, and performance management tailored for healthcare institutions and enterprises.',
+  },
+  '/services/healthcare-recruitment': {
+    title: 'Healthcare Recruitment & Clinical Staffing | VITALIS-GENQUANTAA',
+    description:
+      'Connecting hospitals, clinics, and diagnostic centres with qualified doctors, nurses, allied health specialists, and hospital administrators.',
+  },
+  '/services/ai-it': {
+    title: 'Healthcare AI & IT Solutions | VITALIS-GENQUANTAA',
+    description:
+      'AI-driven HR automation, healthcare IT staffing, digital transformation, and healthcare technology consulting.',
+  },
+  '/academy': {
+    title: 'VITALIS Academy | 9 Healthcare AI, Data, EHR & IoT Programmes (2026–2027)',
+    description:
+      'Explore 3 Specialised 90-day Programmes and 6 Professional 45-day Certifications in Healthcare AI, Machine Learning, Data Science, EHR/FHIR, Medical IoT, and Cloud Cybersecurity.',
+  },
+  '/careers': {
+    title: 'Careers & Open Healthcare / AI Roles | VITALIS-GENQUANTAA',
+    description:
+      'Browse open clinical, nursing, diagnostics, hospital operations, and healthcare AI positions across CuraQuantis clinics and partner hospitals.',
+  },
+  '/employers': {
+    title: 'Partner With Us — Employer Registration | VITALIS-GENQUANTAA',
+    description:
+      'Register your hospital or enterprise hiring and HR outsourcing requirements with VITALIS-GENQUANTAA.',
+  },
+  '/contact': {
+    title: 'Contact Us | VITALIS-GENQUANTAA (T-Hub, Hyderabad)',
+    description:
+      'Reach VITALIS-GENQUANTAA at T-Hub Hyderabad, careers@vitalisgenquantaa.com, or WhatsApp +91 7036955133.',
+  },
+};
+
 function ScrollToTopOnRoute() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
+    const meta = ROUTE_SEO[pathname] || ROUTE_SEO['/'];
+    document.title = meta.title;
+    const descTag = document.querySelector('meta[name="description"]');
+    if (descTag) descTag.setAttribute('content', meta.description);
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.setAttribute('href', `https://vitalis-academy.vercel.app${pathname === '/' ? '/' : pathname}`);
+    }
   }, [pathname]);
   return null;
 }

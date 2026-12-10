@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /careers/admin
+Disallow: /api/
+
+Sitemap: https://vitalis-academy.vercel.app/sitemap.xml

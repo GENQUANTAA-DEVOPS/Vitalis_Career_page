@@ -150,10 +150,13 @@ img {
 
 /* Primary Institutional Header */
 .site-header {
-  background: rgba(255, 255, 255, 0.98);
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--hbs-border);
-  position: relative;
-  z-index: 40;
+  box-shadow: var(--shadow-xs);
+  position: sticky;
+  top: 0;
+  z-index: 45;
 }
 
 .header-inner {
@@ -680,15 +683,12 @@ img {
   margin-top: 3px;
 }
 
-/* Sticky Section Sub-Navigation */
+/* Academy In-Page Section Sub-Navigation */
 .sticky-subnav {
-  position: sticky;
-  top: 0;
-  z-index: 35;
+  position: relative;
+  z-index: 30;
   background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--hbs-border);
-  box-shadow: var(--shadow-xs);
 }
 
 .sticky-subnav-inner {
@@ -1240,7 +1240,7 @@ img {
   border-radius: 6px;
   overflow: hidden;
   position: sticky;
-  top: 72px;
+  top: 138px;
   box-shadow: var(--shadow-sm);
 }
 
@@ -2820,8 +2820,10 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 16px;
   min-height: 76px;
+  padding: 10px 0;
+  flex-wrap: wrap;
 }
 
 .mobile-menu-toggle {
@@ -3273,6 +3275,7 @@ img {
 }
 
 @media (max-width: 820px) {
+  .utility-bar,
   .desktop-header-actions,
   .corp-nav-bar {
     display: none;
@@ -3289,6 +3292,73 @@ img {
   .corp-approach-grid,
   .corp-contact-cards,
   .corp-mobile-links {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Beginner Level 5-Day Healthcare Technology Courses Section */
+.beginner-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.beginner-highlight-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--hbs-warm);
+  border: 1px solid var(--hbs-border);
+  border-left: 3px solid var(--hbs-teal);
+  border-radius: 5px;
+  padding: 15px 16px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--hbs-charcoal);
+  line-height: 1.45;
+  box-shadow: var(--shadow-xs);
+}
+
+.beginner-table-card {
+  background: #ffffff;
+  border: 1px solid var(--hbs-border);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.beginner-table-headbar {
+  background: linear-gradient(120deg, #101622 0%, #1c2536 58%, #3d121d 100%);
+  color: #ffffff;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 3px solid var(--hbs-gold);
+}
+
+.beginner-table td {
+  white-space: nowrap;
+}
+
+.beginner-footnote {
+  margin-top: 14px;
+  font-size: 0.84rem;
+  color: var(--hbs-slate);
+  font-style: italic;
+}
+
+@media (max-width: 1040px) {
+  .beginner-highlights-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .beginner-highlights-grid {
     grid-template-columns: 1fr;
   }
 }

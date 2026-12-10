@@ -3,12 +3,12 @@ import { PROGRAMMES } from '../data/curriculumData';
 import HeroSection from '../components/HeroSection';
 import LearningPillars from '../components/LearningPillars';
 import ProgramCatalog from '../components/ProgramCatalog';
+import BeginnerTracksSection from '../components/BeginnerTracksSection';
 import SyllabusExplorer from '../components/SyllabusExplorer';
 import ToolsShowcase from '../components/ToolsShowcase';
 import AcademicFrameworkSection from '../components/AcademicFrameworkSection';
 import DemoRegisterBanner from '../components/DemoRegisterBanner';
 import { DemoWelcomeModal, FloatingScrollDemoCard } from '../components/DemoPopupWidgets';
-import { ScrollProgressBar } from '../components/ScrollReveal';
 
 export default function AcademyPage({
   onPreRegister,
@@ -27,6 +27,7 @@ export default function AcademyPage({
   const academyNav = [
     { id: 'overview', label: 'Overview' },
     { id: 'catalog', label: '9 Programmes' },
+    { id: 'beginner-tracks', label: 'Ultra Short Term (5d)' },
     { id: 'syllabus', label: 'Syllabus Explorer' },
     { id: 'tools', label: 'Tools & Platforms' },
     { id: 'timetable', label: '9h Daily Model' },
@@ -82,7 +83,7 @@ export default function AcademyPage({
   }, [trackFilter, domainFilter, searchQuery, sortBy]);
 
   useEffect(() => {
-    const sectionIds = ['overview', 'catalog', 'syllabus', 'tools', 'timetable', 'quality', 'policies'];
+    const sectionIds = ['overview', 'catalog', 'beginner-tracks', 'syllabus', 'tools', 'timetable', 'quality', 'policies'];
     const handleScroll = () => {
       const scrollY = window.scrollY + 140;
       for (let i = sectionIds.length - 1; i >= 0; i -= 1) {
@@ -108,7 +109,6 @@ export default function AcademyPage({
   return (
     <>
       <nav className="sticky-subnav" aria-label="Academy quick navigation">
-        <ScrollProgressBar />
         <div className="container sticky-subnav-inner">
           <div className="subnav-links">
             {academyNav.map((item) => (
@@ -155,6 +155,8 @@ export default function AcademyPage({
           onToggleCompare={onToggleCompare}
           onOpenCompare={onOpenCompare}
         />
+
+        <BeginnerTracksSection onPreRegister={(prog) => onPreRegister(prog)} />
 
         <SyllabusExplorer
           programmes={PROGRAMMES}

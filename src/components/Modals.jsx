@@ -20,6 +20,7 @@ import {
   WHATSAPP_CONFIG,
   CONTACT_EMAIL,
   BROCHURE_URL,
+  BEGINNER_COURSES,
 } from '../data/curriculumData';
 
 export function CompareModal({ programmes, onClose, onSelectForSyllabus }) {
@@ -149,6 +150,7 @@ export function InquiryModal({ programmes, initialProgramme, onClose }) {
   const [verifiedPayment, setVerifiedPayment] = useState(null);
 
   const isDemo = selectedId === 'demo';
+  const beginnerMatch = BEGINNER_COURSES.find((b) => String(b.id) === selectedId);
   const chosen = isDemo
     ? {
         id: 'demo',
@@ -156,12 +158,22 @@ export function InquiryModal({ programmes, initialProgramme, onClose }) {
         durationDays: 1,
         feeFormatted: 'No Fee to Attend',
       }
-    : programmes.find((p) => String(p.id) === selectedId) || programmes[0];
+    : beginnerMatch
+      ? {
+          id: beginnerMatch.id,
+          title: `${beginnerMatch.title} (Ultra Short Term • 5 Days)`,
+          durationDays: beginnerMatch.durationDays,
+          feeFormatted: `${beginnerMatch.courseFeeFormatted} + 18% GST (${beginnerMatch.totalFeeFormatted} total)`,
+          isBeginner: true,
+        }
+      : programmes.find((p) => String(p.id) === selectedId) || programmes[0];
 
   const buildWhatsAppUrl = (extraOrderId = '') => {
     const feeLine = isDemo
       ? 'Live Online • No Fee to Attend'
-      : `${chosen.durationDays} Days • ${chosen.feeFormatted} + 18% GST`;
+      : chosen.isBeginner
+        ? `${chosen.durationDays} Days (45 Hrs) • ${chosen.feeFormatted}`
+        : `${chosen.durationDays} Days • ${chosen.feeFormatted} + 18% GST`;
     const lines = [
       '*VITALIS Career Development — Enrollment / Inquiry*',
       `*Track / Session:* ${chosen.title}`,
@@ -343,11 +355,20 @@ export function InquiryModal({ programmes, initialProgramme, onClose }) {
                   <option value="demo">
                     Live Demo Session on AI in Healthcare — 12th Dec, 5:00 PM IST (Free • Live Online)
                   </option>
-                  {programmes.map((p) => (
-                    <option key={p.id} value={String(p.id)}>
-                      0{p.id}. {p.title} — {p.durationDays} Days ({p.feeFormatted} + 18% GST)
-                    </option>
-                  ))}
+                  <optgroup label="Specialised & Professional Programmes (90 / 45 Days)">
+                    {programmes.map((p) => (
+                      <option key={p.id} value={String(p.id)}>
+                        0{p.id}. {p.title} — {p.durationDays} Days ({p.feeFormatted} + 18% GST)
+                      </option>
+                    ))}
+                  </optgroup>
+                  <optgroup label="Ultra Short Term Courses (Beginner Level • 5 Days / 45 Hours)">
+                    {BEGINNER_COURSES.map((b) => (
+                      <option key={b.id} value={String(b.id)}>
+                        B{b.sno}. {b.title} — 5 Days ({b.totalFeeFormatted} incl. 18% GST)
+                      </option>
+                    ))}
+                  </optgroup>
                 </select>
               </div>
 

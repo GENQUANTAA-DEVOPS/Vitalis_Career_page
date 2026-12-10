@@ -10,7 +10,7 @@ export const CORPORATE_INFO = {
   brandPromise: 'Connecting People. Transforming Healthcare. Enabling Growth.',
   footerTagline: 'VITALIS-GENQUANTAA — People. Healthcare. Technology. Growth.',
   contact: {
-    email: 'contact@vitalisgenquantaa.com',
+    email: 'careers@vitalisgenquantaa.com',
     leadInbox: 'genquantaa@gmail.com',
     phoneDisplay: '+91 7036955133',
     phoneRaw: '7036955133',

@@ -10,7 +10,7 @@ export function Navbar() {
   };
 
   return (
-    <div className="sticky top-0 z-30 w-full border-b border-[#E4E4E7] bg-white/95 backdrop-blur-md">
+    <div className="relative z-20 w-full border-b border-[#E4E4E7] bg-white">
       <div className="mx-auto flex h-12 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center rounded-full border border-[#F3C4C9] bg-[#FDF2F3] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#A60D1E]">
