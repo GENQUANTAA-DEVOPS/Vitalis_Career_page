@@ -3,4 +3,4 @@ Allow: /
 Disallow: /careers/admin
 Disallow: /api/
 
-Sitemap: https://vitalis-academy.vercel.app/sitemap.xml
+Sitemap: https://www.vitalisgenquantaa.com/sitemap.xml

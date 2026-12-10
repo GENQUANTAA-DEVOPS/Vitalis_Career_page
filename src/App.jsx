@@ -79,7 +79,7 @@ function ScrollToTopOnRoute() {
     if (descTag) descTag.setAttribute('content', meta.description);
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) {
-      canonical.setAttribute('href', `https://vitalis-academy.vercel.app${pathname === '/' ? '/' : pathname}`);
+      canonical.setAttribute('href', `https://www.vitalisgenquantaa.com${pathname === '/' ? '/' : pathname}`);
     }
   }, [pathname]);
   return null;
