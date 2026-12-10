@@ -11,7 +11,7 @@ export const CORPORATE_INFO = {
   footerTagline: 'VITALIS-GENQUANTAA — People. Healthcare. Technology. Growth.',
   contact: {
     email: 'careers@vitalisgenquantaa.com',
-    leadInbox: 'genquantaa@gmail.com',
+    leadInbox: 'careers@vitalisgenquantaa.com',
     phoneDisplay: '+91 7036955133',
     phoneRaw: '7036955133',
     location: 'T-Hub, Hyderabad',

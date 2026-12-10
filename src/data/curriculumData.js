@@ -3,7 +3,7 @@ export const DEMO_REGISTRATION_URL =
 
 export const LMS_PORTAL_URL = 'https://academy.genquantaa.com/';
 export const INITIAL_REGISTRATION_FEE_INR = 1200;
-export const CONTACT_EMAIL = 'genquantaa@gmail.com';
+export const CONTACT_EMAIL = 'careers@vitalisgenquantaa.com';
 export const BROCHURE_URL = '/brochure/VITALIS-Course-Brochure-2026-2027.pdf';
 
 export const WHATSAPP_CONFIG = {

@@ -11,11 +11,13 @@ import {
   Download,
   PhoneCall,
   Mail,
-  Clock,
-  Gift,
   Award,
+  Clock,
   Lock,
   Sparkles,
+  Copy,
+  Check,
+  Share2,
 } from 'lucide-react';
 import { load } from '@cashfreepayments/cashfree-js';
 import {
@@ -153,26 +155,113 @@ const PROFESSION_OPTIONS = [
 
 const EARLY_BIRD_BONUSES = [
   {
-    label: 'Bonus 1',
-    title: 'Healthcare AI & Clinical Data Resume + ATS Kit',
-    desc: 'ATS-verified clinical & healthtech CV templates plus LinkedIn optimization checklist.',
+    label: 'Bonus 01',
+    title: 'Healthcare AI & Clinical Data ATS Kit',
+    desc: 'ATS-verified clinical, hospital leadership & healthtech CV templates plus LinkedIn audit.',
     value: '₹5,000',
   },
   {
-    label: 'Bonus 2',
+    label: 'Bonus 02',
     title: '1-on-1 Mock Interview & Career Roadmap',
-    desc: 'Direct career counselling & mock screening review with VITALIS T-Hub mentors.',
+    desc: 'Direct career counselling & mock screening session with VITALIS mentors at T-Hub, Hyderabad.',
     value: '₹4,000',
   },
   {
-    label: 'Bonus 3',
-    title: 'Clinical AI Prompt Pack & Hiring Referral Pass',
-    desc: 'Curated healthcare workflow prompts + priority referral into partner hospitals & clinics.',
+    label: 'Bonus 03',
+    title: 'Clinical AI Prompts & Priority Referral Pass',
+    desc: 'Healthcare AI prompt library plus fast-track referral into partner hospitals & CuraQuantis clinics.',
     value: '₹3,500',
   },
 ];
 
-export function InquiryModal({ programmes, initialProgramme, onClose }) {
+function ReferralUnlockCard({ orderId }) {
+  const [copiedType, setCopiedType] = useState('');
+  if (!orderId) return null;
+
+  const origin =
+    typeof window !== 'undefined' && window.location?.origin
+      ? window.location.origin
+      : 'https://www.vitalisgenquantaa.com';
+  const shareUrl = `${origin}/?ref=${encodeURIComponent(orderId)}`;
+  const shareText = `I just reserved my seat at VITALIS-GENQUANTAA Healthcare AI & Career Academy! Use my referral code ${orderId} or link to apply: ${shareUrl}`;
+
+  const copyValue = async (value, kind) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedType(kind);
+      setTimeout(() => setCopiedType(''), 2200);
+    } catch {
+      // Fallback ignored if clipboard is restricted
+    }
+  };
+
+  return (
+    <div className="funnel-ref-note" style={{ textAlign: 'left', marginBottom: 18, flexDirection: 'column', gap: 10 }}>
+      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
+        <Sparkles size={17} color="#b4822c" style={{ flexShrink: 0, marginTop: 2 }} />
+        <div>
+          <strong>Your Refer &amp; Earn Code is Active!</strong> Share your code or invite link below — earn{' '}
+          <strong>₹1,000 tuition credit</strong> for every friend whose ₹{INITIAL_REGISTRATION_FEE_INR} booking is confirmed.
+        </div>
+      </div>
+
+      <div
+        style={{
+          width: '100%',
+          background: '#ffffff',
+          border: '1px solid #e5d2a4',
+          borderRadius: 5,
+          padding: '9px 11px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 8,
+          flexWrap: 'wrap',
+        }}
+      >
+        <code style={{ fontWeight: 800, fontSize: '0.88rem', color: '#101622' }}>{orderId}</code>
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            className="chip-btn"
+            onClick={() => copyValue(orderId, 'code')}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
+          >
+            {copiedType === 'code' ? <Check size={13} color="#14833e" /> : <Copy size={13} />}
+            {copiedType === 'code' ? 'Code Copied' : 'Copy Code'}
+          </button>
+          <button
+            type="button"
+            className="chip-btn"
+            onClick={() => copyValue(shareUrl, 'link')}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
+          >
+            {copiedType === 'link' ? <Check size={13} color="#14833e" /> : <Copy size={13} />}
+            {copiedType === 'link' ? 'Link Copied' : 'Copy Invite Link'}
+          </button>
+          <a
+            href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="chip-btn active"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 5,
+              background: '#14833e',
+              borderColor: '#14833e',
+            }}
+          >
+            <Share2 size={13} />
+            Share on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function InquiryModal({ programmes, initialProgramme, initialReferralCode = '', onClose }) {
   const isDemoInitial = initialProgramme === 'demo';
   const [selectedId, setSelectedId] = useState(
     isDemoInitial
@@ -186,8 +275,8 @@ export function InquiryModal({ programmes, initialProgramme, onClose }) {
   const [phone, setPhone] = useState('');
   const [ageGroup, setAgeGroup] = useState('21–25');
   const [profession, setProfession] = useState(PROFESSION_OPTIONS[0]);
-  const [referralCode, setReferralCode] = useState('');
-  const [secondsLeft, setSecondsLeft] = useState(9 * 60 + 47);
+  const [referralCode, setReferralCode] = useState(initialReferralCode || '');
+  const [secondsLeft, setSecondsLeft] = useState(3 * 60);
   const [submittedWhatsApp, setSubmittedWhatsApp] = useState(false);
   const [paying, setPaying] = useState(false);
   const [paymentError, setPaymentError] = useState('');
@@ -247,9 +336,40 @@ export function InquiryModal({ programmes, initialProgramme, onClose }) {
     return `https://wa.me/${WHATSAPP_CONFIG.numberRaw}?text=${encodeURIComponent(lines.join('\n'))}`;
   };
 
+  const notifyCareersEmail = (stage, extraOrder = {}) => {
+    try {
+      fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+        method: 'POST',
+        keepalive: true,
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: `VITALIS ${stage}: ${name.trim()} (${chosen.title})`,
+          _template: 'table',
+          _captcha: 'false',
+          submission_stage: stage,
+          programme: chosen.title,
+          full_name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          age_group: isDemo ? 'N/A (Demo)' : ageGroup,
+          profession: isDemo ? 'N/A (Demo)' : profession,
+          referral_code: referralCode.trim() || 'None',
+          ...(extraOrder.order_id ? { cashfree_order_id: extraOrder.order_id } : {}),
+          ...(extraOrder.order_status ? { payment_status: extraOrder.order_status } : {}),
+        }),
+      }).catch(() => {});
+    } catch {
+      // Non-blocking email forwarding
+    }
+  };
+
   const handleWhatsAppSubmit = (e) => {
     e.preventDefault();
     setPaymentError('');
+    notifyCareersEmail(isDemo ? 'Demo Registration Inquiry' : 'Admissions Inquiry (WhatsApp)');
     window.open(buildWhatsAppUrl(), '_blank', 'noopener,noreferrer');
     setSubmittedWhatsApp(true);
   };
@@ -287,6 +407,11 @@ export function InquiryModal({ programmes, initialProgramme, onClose }) {
         );
       }
 
+      notifyCareersEmail('Screening Checkout Initiated', {
+        order_id: orderData.order_id,
+        order_status: 'INITIATED',
+      });
+
       const cashfree = await load({
         mode: orderData.mode === 'sandbox' ? 'sandbox' : 'production',
       });
@@ -308,6 +433,14 @@ export function InquiryModal({ programmes, initialProgramme, onClose }) {
         throw new Error(verifyData.error || 'Could not verify payment status.');
       }
 
+      notifyCareersEmail(
+        verifyData.paid ? 'Screening Payment PAID' : 'Screening Payment Update',
+        {
+          order_id: verifyData.order_id,
+          order_status: verifyData.order_status,
+        },
+      );
+
       setVerifiedPayment(verifyData);
     } catch (err) {
       setPaymentError(err?.message || 'Unable to initiate Cashfree checkout.');
@@ -316,372 +449,98 @@ export function InquiryModal({ programmes, initialProgramme, onClose }) {
     }
   };
 
-  return (
-    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Admissions and Registration">
-      <div className="modal-panel" style={{ maxWidth: 740 }}>
-        <div className="modal-header">
-          <div>
-            <div className="section-eyebrow" style={{ marginBottom: 2 }}>
-              {isDemo ? 'Live Online Event • 12th Dec, 5:00 PM IST' : 'VITALIS Admissions Screening • Hyderabad'}
+  if (isDemo) {
+    return (
+      <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Demo Registration">
+        <div className="modal-panel" style={{ maxWidth: 620 }}>
+          <div className="modal-header">
+            <div>
+              <div className="section-eyebrow" style={{ marginBottom: 2 }}>
+                Live Online Event • 12th Dec, 5:00 PM IST
+              </div>
+              <h3 style={{ fontSize: '1.3rem' }}>
+                Register for Demo Session on AI in Healthcare
+              </h3>
             </div>
-            <h3 style={{ fontSize: '1.35rem' }}>
-              {isDemo
-                ? 'Register for Demo Session on AI in Healthcare'
-                : `Apply Now: Pay Screening Fee (₹${INITIAL_REGISTRATION_FEE_INR})`}
-            </h3>
+            <button type="button" className="modal-close-btn" onClick={onClose} aria-label="Close">
+              <X size={18} />
+            </button>
           </div>
-          <button type="button" className="modal-close-btn" onClick={onClose} aria-label="Close">
-            <X size={18} />
-          </button>
-        </div>
-
-        <div className="modal-body">
-          {verifiedPayment ? (
-            <div style={{ textAlign: 'center', padding: '18px 8px' }}>
-              {verifiedPayment.paid ? (
-                <CheckCircle2 size={46} color="#14833e" style={{ marginBottom: 12 }} />
-              ) : (
-                <AlertCircle size={46} color="#b4822c" style={{ marginBottom: 12 }} />
-              )}
-              <h4 style={{ fontSize: '1.3rem', marginBottom: 8 }}>
-                {verifiedPayment.paid
-                  ? 'Initial Registration Payment Verified'
-                  : `Payment Status: ${verifiedPayment.order_status}`}
-              </h4>
-              <p style={{ fontSize: '0.92rem', color: 'var(--hbs-slate)', marginBottom: 14 }}>
-                Order ID / Your Referral Code: <strong>{verifiedPayment.order_id}</strong> • Amount:{' '}
-                <strong>
-                  ₹{verifiedPayment.order_amount} {verifiedPayment.order_currency}
-                </strong>
-                <br />
-                Programme: <strong>{chosen.title}</strong>
-              </p>
-              <div className="referral-perk-box" style={{ textAlign: 'left', marginBottom: 16 }}>
-                <Sparkles size={16} color="#b4822c" style={{ flexShrink: 0, marginTop: 2 }} />
-                <span>
-                  <strong>Refer &amp; Earn Unlocked:</strong> Share your Order ID{' '}
-                  <strong>{verifiedPayment.order_id}</strong> with peers — earn{' '}
-                  <strong>₹1,000 tuition credit</strong> for each confirmed cohort enrollment!
-                </span>
-              </div>
-              <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
-                <a
-                  href={LMS_PORTAL_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-crimson"
-                >
-                  Open Vitalis LMS Portal
-                  <ExternalLink size={15} />
-                </a>
-                <a
-                  href={buildWhatsAppUrl(verifiedPayment.order_id)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-whatsapp"
-                >
-                  <MessageCircle size={15} />
-                  Send Receipt on WhatsApp
-                </a>
-              </div>
-            </div>
-          ) : submittedWhatsApp ? (
-            <div style={{ textAlign: 'center', padding: '20px 10px' }}>
-              <CheckCircle2 size={44} color="#115e67" style={{ marginBottom: 12 }} />
-              <h4 style={{ fontSize: '1.25rem', marginBottom: 8 }}>
-                {isDemo ? 'Demo Inquiry Prepared' : 'Academic Inquiry Recorded'}
-              </h4>
-              <p style={{ fontSize: '0.92rem', color: 'var(--hbs-slate)', marginBottom: 18 }}>
-                Thank you, <strong>{name}</strong>. Your details for{' '}
-                <strong>{chosen.title}</strong> have been prepared for VITALIS Admissions on
-                WhatsApp ({WHATSAPP_CONFIG.numberDisplay}).
-              </p>
-              <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-                <a
-                  href={buildWhatsAppUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-whatsapp"
-                >
-                  <MessageCircle size={16} />
-                  Open WhatsApp ({WHATSAPP_CONFIG.numberDisplay})
-                </a>
-                <button type="button" className="btn btn-outline-dark" onClick={onClose}>
-                  Return to Curriculum Catalog
-                </button>
-              </div>
-            </div>
-          ) : (
-            <form onSubmit={handleWhatsAppSubmit} className="form-grid">
-              {!isDemo && (
-                <div className="form-field full">
-                  <div className="urgency-banner">
-                    <div className="urgency-kicker">
-                      Congrats! You Are Just One Step Away From Mastering Healthcare AI
-                    </div>
-                    <div className="urgency-headline">
-                      Reserve Your Cohort Seat &amp; Unlock ₹12,500 in Career Bonuses
-                    </div>
-                    <div className="urgency-price-line">
-                      Simply Pay <span className="urgency-strike">₹2,500</span>
-                      <span className="urgency-price-highlight">
-                        ₹{INITIAL_REGISTRATION_FEE_INR} Screening &amp; Seat Fee
-                      </span>{' '}
-                      (100% adjustable toward full programme tuition) and Get Started
-                    </div>
-                    <div className="urgency-timer-row">
-                      <div className="urgency-timer-copy">
-                        <Clock size={15} />
-                        <span>
-                          Time is running out. Reserve your seat before early-bird bonuses expire!
-                        </span>
-                      </div>
-                      <span className="urgency-timer-pill" aria-label="Seat reservation countdown">
-                        {minsText}:{secsText}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              <div className="form-field full">
-                <label htmlFor="inq-prog">Session or Programme of Interest</label>
-                <select
-                  id="inq-prog"
-                  value={selectedId}
-                  onChange={(e) => setSelectedId(e.target.value)}
-                >
-                  <option value="demo">
-                    Live Demo Session on AI in Healthcare — 12th Dec, 5:00 PM IST (Free • Live Online)
-                  </option>
-                  <optgroup label="Specialised & Professional Programmes (90 / 45 Days)">
-                    {programmes.map((p) => (
-                      <option key={p.id} value={String(p.id)}>
-                        0{p.id}. {p.title} — {p.durationDays} Days ({p.feeFormatted} + 18% GST)
-                      </option>
-                    ))}
-                  </optgroup>
-                  <optgroup label="Ultra Short Term Courses (Beginner Level • 5 Days / 45 Hours)">
-                    {BEGINNER_COURSES.map((b) => (
-                      <option key={b.id} value={String(b.id)}>
-                        B{b.sno}. {b.title} — 5 Days ({b.totalFeeFormatted} incl. 18% GST)
-                      </option>
-                    ))}
-                  </optgroup>
-                </select>
-              </div>
-
-              <div className="form-field">
-                <label htmlFor="inq-name">Full Name</label>
-                <input
-                  id="inq-name"
-                  type="text"
-                  required
-                  placeholder="Enter your full name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                />
-              </div>
-
-              <div className="form-field">
-                <label htmlFor="inq-email">Email Address</label>
-                <input
-                  id="inq-email"
-                  type="email"
-                  required
-                  placeholder="you@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-              </div>
-
-              <div className="form-field">
-                <label htmlFor="inq-phone">Phone Number (10-digit mobile)</label>
-                <input
-                  id="inq-phone"
-                  type="tel"
-                  required
-                  placeholder="9876543210"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                />
-              </div>
-
-              <div className="form-field">
-                <label htmlFor="inq-referral">Referral Code (Optional)</label>
-                <input
-                  id="inq-referral"
-                  type="text"
-                  placeholder="Enter peer / ambassador code"
-                  value={referralCode}
-                  onChange={(e) => setReferralCode(e.target.value)}
-                />
-              </div>
-
-              <div className="form-field full">
-                <label>Select your Age Group</label>
-                <div className="chip-group" role="group" aria-label="Select your age group">
-                  {AGE_GROUPS.map((age) => (
-                    <button
-                      key={age}
-                      type="button"
-                      className={`chip-btn ${ageGroup === age ? 'active' : ''}`}
-                      onClick={() => setAgeGroup(age)}
-                    >
-                      {age}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="form-field full">
-                <label>Select your Profession / Background</label>
-                <div className="chip-group" role="group" aria-label="Select your profession">
-                  {PROFESSION_OPTIONS.map((prof) => (
-                    <button
-                      key={prof}
-                      type="button"
-                      className={`chip-btn ${profession === prof ? 'active' : ''}`}
-                      onClick={() => setProfession(prof)}
-                    >
-                      {prof}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {!isDemo && (
-                <>
-                  <div className="form-field full">
-                    <div className="referral-perk-box">
-                      <Sparkles size={16} color="#b4822c" style={{ flexShrink: 0, marginTop: 2 }} />
-                      <div>
-                        <strong>Refer &amp; Earn Opportunity:</strong> After paying ₹
-                        {INITIAL_REGISTRATION_FEE_INR}, your unique Order ID becomes your referral
-                        code — unlock <strong>₹1,000 tuition credit / reward</strong> for every friend
-                        who enrolls!
-                      </div>
-                    </div>
-                  </div>
-
-                  <div
-                    className="form-field full"
-                    style={{
-                      background: '#f3faf5',
-                      border: '1px solid #b6dfc4',
-                      borderLeft: '4px solid #14833e',
-                      padding: '12px 14px',
-                      borderRadius: 4,
-                      fontSize: '0.82rem',
-                      color: '#1b3826',
-                    }}
+          <div className="modal-body">
+            {submittedWhatsApp ? (
+              <div style={{ textAlign: 'center', padding: '18px 10px' }}>
+                <CheckCircle2 size={44} color="#115e67" style={{ marginBottom: 12 }} />
+                <h4 style={{ fontSize: '1.25rem', marginBottom: 8 }}>Demo Inquiry Prepared</h4>
+                <p style={{ fontSize: '0.92rem', color: 'var(--hbs-slate)', marginBottom: 18 }}>
+                  Thank you, <strong>{name}</strong>. Your details for{' '}
+                  <strong>{chosen.title}</strong> have been prepared on WhatsApp (
+                  {WHATSAPP_CONFIG.numberDisplay}).
+                </p>
+                <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
+                  <a
+                    href={buildWhatsAppUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-whatsapp"
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontWeight: 700, marginBottom: 4 }}>
-                      <ShieldCheck size={16} color="#14833e" />
-                      Instant WhatsApp + LMS Updates ({LMS_PORTAL_URL.replace('https://', '').replace('/', '')})
-                    </div>
-                    You will get screening details, LMS onboarding, and cohort updates on your{' '}
-                    <strong>WhatsApp</strong>. Your <strong>₹{INITIAL_REGISTRATION_FEE_INR}</strong>{' '}
-                    fee is processed via Cashfree and adjusted toward cohort admission.
-                  </div>
-
-                  <div className="form-field full">
-                    <div className="bonus-vault">
-                      <div className="bonus-vault-header">
-                        <div className="bonus-vault-title">
-                          <Gift size={16} />
-                          Register before the deadline to unlock Bonuses worth ₹12,500 FREE!
-                        </div>
-                        <span
-                          style={{
-                            fontSize: '0.72rem',
-                            fontWeight: 700,
-                            color: '#14833e',
-                            background: '#e9f7ee',
-                            padding: '3px 8px',
-                            borderRadius: 999,
-                            border: '1px solid #b6dfc4',
-                          }}
-                        >
-                          Included Free
-                        </span>
-                      </div>
-
-                      <div className="bonus-cards-grid">
-                        {EARLY_BIRD_BONUSES.map((b) => (
-                          <div key={b.label} className="bonus-card">
-                            <div>
-                              <div className="bonus-tag">{b.label}</div>
-                              <div className="bonus-name">{b.title}</div>
-                              <div className="bonus-desc">{b.desc}</div>
-                            </div>
-                            <div className="bonus-val">Value: {b.value} (FREE)</div>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="cert-strip">
-                        <Award size={16} color="#a51c30" style={{ flexShrink: 0 }} />
-                        <span>
-                          Includes an industry-recognized <strong>VITALIS-GENQUANTAA Completion Certificate</strong> &amp; priority hospital/AI placement pipeline support.
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </>
-              )}
-
-              {isDemo && (
+                    <MessageCircle size={16} />
+                    Open WhatsApp ({WHATSAPP_CONFIG.numberDisplay})
+                  </a>
+                  <button type="button" className="btn btn-outline-dark" onClick={onClose}>
+                    Return to Page
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleWhatsAppSubmit} className="form-grid">
+                <div className="form-field full">
+                  <label htmlFor="demo-name">Full Name</label>
+                  <input
+                    id="demo-name"
+                    type="text"
+                    required
+                    placeholder="Enter your full name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                  />
+                </div>
+                <div className="form-field">
+                  <label htmlFor="demo-email">Email Address</label>
+                  <input
+                    id="demo-email"
+                    type="email"
+                    required
+                    placeholder="you@example.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                </div>
+                <div className="form-field">
+                  <label htmlFor="demo-phone">WhatsApp Number</label>
+                  <input
+                    id="demo-phone"
+                    type="tel"
+                    required
+                    placeholder="9876543210"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                  />
+                </div>
                 <div
                   className="form-field full"
                   style={{
                     background: 'var(--hbs-warm)',
                     border: '1px solid var(--hbs-border)',
                     padding: '12px 14px',
-                    borderRadius: 3,
-                    fontSize: '0.8rem',
+                    borderRadius: 4,
+                    fontSize: '0.82rem',
                     color: 'var(--hbs-slate)',
                   }}
                 >
                   <strong>Demo Session Details:</strong> Live Online on 12th Dec at 5:00 PM (IST),
-                  No Fee to Attend. You can register directly on the{' '}
-                  <a
-                    href={DEMO_REGISTRATION_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      color: 'var(--hbs-crimson)',
-                      fontWeight: 700,
-                      textDecoration: 'underline',
-                    }}
-                  >
-                    official Google Registration Form
-                  </a>
-                  .
+                  No Fee to Attend.
                 </div>
-              )}
-
-              {paymentError && (
-                <div
-                  className="form-field full"
-                  style={{
-                    background: '#fdf2f4',
-                    border: '1px solid #ecc6cc',
-                    color: '#821424',
-                    padding: '10px 14px',
-                    borderRadius: 4,
-                    fontSize: '0.82rem',
-                  }}
-                >
-                  <strong>Payment Notice:</strong> {paymentError}
-                </div>
-              )}
-
-              <div
-                className="form-field full"
-                style={{ marginTop: 4, display: 'flex', gap: 10, flexWrap: 'wrap' }}
-              >
-                {isDemo ? (
+                <div className="form-field full" style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                   <a
                     href={DEMO_REGISTRATION_URL}
                     target="_blank"
@@ -691,60 +550,354 @@ export function InquiryModal({ programmes, initialProgramme, onClose }) {
                     Open Official Demo Registration Form
                     <ExternalLink size={15} />
                   </a>
-                ) : (
-                  <button
-                    type="button"
-                    className="btn btn-crimson"
-                    disabled={paying}
-                    onClick={handleCashfreePayment}
-                  >
-                    {paying ? <Loader2 size={16} /> : <CreditCard size={16} />}
-                    {paying
-                      ? 'Connecting to Cashfree...'
-                      : `Pay ₹${INITIAL_REGISTRATION_FEE_INR} Screening Fee (Cashfree)`}
+                  <button type="submit" className="btn btn-whatsapp">
+                    <MessageCircle size={15} />
+                    Notify via WhatsApp
                   </button>
-                )}
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
-                <button type="submit" className="btn btn-whatsapp">
-                  <MessageCircle size={15} />
-                  {isDemo ? 'Also Notify via WhatsApp' : 'Send Inquiry on WhatsApp'}
-                </button>
+  return (
+    <div
+      className="funnel-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Apply Now Seat Reservation"
+    >
+      <div className="funnel-topbar">
+        <div className="funnel-topbar-inner">
+          <div className="funnel-topbar-text">
+            CONGRATS! YOU ARE JUST ONE STEP AWAY FROM MASTERING HEALTHCARE AI
+          </div>
+          <button
+            type="button"
+            className="funnel-close-btn"
+            onClick={onClose}
+            aria-label="Close registration page"
+          >
+            <X size={16} />
+          </button>
+        </div>
+      </div>
+
+      <div className="funnel-main">
+        {verifiedPayment ? (
+          <div className="funnel-card" style={{ maxWidth: 540, padding: '28px 24px', textAlign: 'center' }}>
+            {verifiedPayment.paid ? (
+              <CheckCircle2 size={48} color="#14833e" style={{ margin: '0 auto 12px' }} />
+            ) : (
+              <AlertCircle size={48} color="#b4822c" style={{ margin: '0 auto 12px' }} />
+            )}
+            <h3 style={{ fontSize: '1.35rem', marginBottom: 8 }}>
+              {verifiedPayment.paid
+                ? 'Seat Reserved & Payment Verified!'
+                : `Payment Status: ${verifiedPayment.order_status}`}
+            </h3>
+            <p style={{ fontSize: '0.92rem', color: 'var(--hbs-slate)', marginBottom: 14 }}>
+              Order ID: <strong>{verifiedPayment.order_id}</strong> • Amount:{' '}
+              <strong>
+                ₹{verifiedPayment.order_amount} {verifiedPayment.order_currency}
+              </strong>
+              <br />
+              Programme: <strong>{chosen.title}</strong>
+            </p>
+            {verifiedPayment.paid && <ReferralUnlockCard orderId={verifiedPayment.order_id} />}
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
+              <a
+                href={LMS_PORTAL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-crimson"
+              >
+                Open Vitalis LMS Portal
+                <ExternalLink size={15} />
+              </a>
+              <a
+                href={buildWhatsAppUrl(verifiedPayment.order_id)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-whatsapp"
+              >
+                <MessageCircle size={15} />
+                Send Receipt on WhatsApp
+              </a>
+            </div>
+          </div>
+        ) : submittedWhatsApp ? (
+          <div className="funnel-card" style={{ maxWidth: 520, padding: '28px 24px', textAlign: 'center' }}>
+            <CheckCircle2 size={44} color="#115e67" style={{ margin: '0 auto 12px' }} />
+            <h3 style={{ fontSize: '1.25rem', marginBottom: 8 }}>Academic Inquiry Recorded</h3>
+            <p style={{ fontSize: '0.92rem', color: 'var(--hbs-slate)', marginBottom: 18 }}>
+              Thank you, <strong>{name}</strong>. Your details for{' '}
+              <strong>{chosen.title}</strong> have been prepared on WhatsApp (
+              {WHATSAPP_CONFIG.numberDisplay}).
+            </p>
+            <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
+              <a
+                href={buildWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-whatsapp"
+              >
+                <MessageCircle size={16} />
+                Open WhatsApp ({WHATSAPP_CONFIG.numberDisplay})
+              </a>
+              <button type="button" className="btn btn-outline-dark" onClick={onClose}>
+                Return to Website
+              </button>
+            </div>
+          </div>
+        ) : (
+          <>
+            <h2 className="funnel-pay-headline">
+              Simply Pay <span className="funnel-strike">₹2,500</span>{' '}
+              <span className="funnel-red">₹{INITIAL_REGISTRATION_FEE_INR} Screening Fee</span>{' '}
+              and Get Started
+            </h2>
+            <p className="funnel-timer-sub">Time is running out. Reserve your seat now!</p>
+            <div className="funnel-green-timer" aria-label="3 minute countdown timer">
+              <Clock size={18} />
+              <span>{minsText}:{secsText}</span>
+            </div>
+
+            <div className="funnel-card">
+              <div className="funnel-card-cap">
+                <img
+                  src="/images/vitalis-logo.jpg"
+                  alt="VITALIS — HR, Placement, Career Development"
+                  className="funnel-card-logo"
+                />
+                <div className="funnel-card-eyebrow">VITALIS-GENQUANTAA • T-Hub, Hyderabad</div>
+                <div className="funnel-card-sub">Admissions Screening &amp; Seat Reservation</div>
               </div>
 
-              {!isDemo && (
-                <div className="form-field full">
-                  <p style={{ fontSize: '0.73rem', color: 'var(--hbs-slate)', margin: '2px 0 4px' }}>
-                    By proceeding, you agree to VITALIS-GENQUANTAA Admissions Guidelines &amp;
-                    Privacy Standards. Need help? Call/WhatsApp{' '}
-                    <strong>{WHATSAPP_CONFIG.numberDisplay}</strong>.
-                  </p>
-                  <div className="trust-footer-strip">
-                    <div className="trust-item">
-                      <ShieldCheck size={15} color="#14833e" style={{ flexShrink: 0, marginTop: 1 }} />
-                      <div>
-                        <strong>Your Data is Safe With Us</strong>
-                        We protect your privacy
-                      </div>
-                    </div>
-                    <div className="trust-item">
-                      <Lock size={15} color="#0f626c" style={{ flexShrink: 0, marginTop: 1 }} />
-                      <div>
-                        <strong>100% Secure Transaction</strong>
-                        Cards/UPI processed via Cashfree, never stored
-                      </div>
-                    </div>
-                    <div className="trust-item">
-                      <CheckCircle2 size={15} color="#a51c30" style={{ flexShrink: 0, marginTop: 1 }} />
-                      <div>
-                        <strong>Tuition Adjustable</strong>
-                        ₹{INITIAL_REGISTRATION_FEE_INR} credited toward cohort fee
-                      </div>
-                    </div>
+              <form onSubmit={handleWhatsAppSubmit} className="funnel-card-body">
+                <div className="funnel-field">
+                  <label htmlFor="inq-prog">
+                    Programme of Interest<span className="funnel-req">*</span>
+                  </label>
+                  <select
+                    id="inq-prog"
+                    value={selectedId}
+                    onChange={(e) => setSelectedId(e.target.value)}
+                  >
+                    <optgroup label="Specialised & Professional Programmes (90 / 45 Days)">
+                      {programmes.map((p) => (
+                        <option key={p.id} value={String(p.id)}>
+                          0{p.id}. {p.title} — {p.durationDays} Days ({p.feeFormatted} + 18% GST)
+                        </option>
+                      ))}
+                    </optgroup>
+                    <optgroup label="Ultra Short Term Courses (Beginner Level • 5 Days / 45 Hours)">
+                      {BEGINNER_COURSES.map((b) => (
+                        <option key={b.id} value={String(b.id)}>
+                          B{b.sno}. {b.title} — 5 Days ({b.totalFeeFormatted} incl. 18% GST)
+                        </option>
+                      ))}
+                    </optgroup>
+                  </select>
+                </div>
+
+                <div className="funnel-field">
+                  <label htmlFor="inq-name">
+                    Full Name<span className="funnel-req">*</span>
+                  </label>
+                  <input
+                    id="inq-name"
+                    type="text"
+                    required
+                    placeholder="Your Name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                  />
+                </div>
+
+                <div className="funnel-field">
+                  <label htmlFor="inq-email">
+                    Email Address<span className="funnel-req">*</span>
+                  </label>
+                  <input
+                    id="inq-email"
+                    type="email"
+                    required
+                    placeholder="example@example.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                </div>
+
+                <div className="funnel-field">
+                  <label htmlFor="inq-phone">
+                    Mobile Number (WhatsApp Number)<span className="funnel-req">*</span>
+                  </label>
+                  <div className="funnel-phone-row">
+                    <span className="funnel-phone-prefix">🇮🇳 +91</span>
+                    <input
+                      id="inq-phone"
+                      type="tel"
+                      required
+                      placeholder="9876543210"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                    />
                   </div>
                 </div>
-              )}
-            </form>
-          )}
+
+                <div className="funnel-field">
+                  <label>
+                    Select your age group<span className="funnel-req">*</span>
+                  </label>
+                  <div className="chip-group" role="group" aria-label="Select your age group">
+                    {AGE_GROUPS.map((age) => (
+                      <button
+                        key={age}
+                        type="button"
+                        className={`chip-btn ${ageGroup === age ? 'active' : ''}`}
+                        onClick={() => setAgeGroup(age)}
+                      >
+                        {age}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="funnel-field">
+                  <label>
+                    Select your profession<span className="funnel-req">*</span>
+                  </label>
+                  <div className="chip-group" role="group" aria-label="Select your profession">
+                    {PROFESSION_OPTIONS.map((prof) => (
+                      <button
+                        key={prof}
+                        type="button"
+                        className={`chip-btn ${profession === prof ? 'active' : ''}`}
+                        onClick={() => setProfession(prof)}
+                      >
+                        {prof}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="funnel-field">
+                  <label htmlFor="inq-referral">Referral Code (Optional)</label>
+                  <input
+                    id="inq-referral"
+                    type="text"
+                    placeholder="Enter peer / ambassador referral code"
+                    value={referralCode}
+                    onChange={(e) => setReferralCode(e.target.value)}
+                  />
+                </div>
+
+                <div className="funnel-ref-note">
+                  <Sparkles size={15} color="#b4822c" style={{ flexShrink: 0, marginTop: 2 }} />
+                  <span>
+                    <strong>Refer &amp; Earn:</strong> Unlock <strong>₹1,000 tuition credit</strong>{' '}
+                    for every friend who joins with your Order ID!
+                  </span>
+                </div>
+
+                {paymentError && (
+                  <div
+                    style={{
+                      background: '#fdf2f4',
+                      border: '1px solid #ecc6cc',
+                      color: '#821424',
+                      padding: '10px 12px',
+                      borderRadius: 6,
+                      fontSize: '0.8rem',
+                    }}
+                  >
+                    <strong>Payment Notice:</strong> {paymentError}
+                  </div>
+                )}
+
+                <div className="funnel-policy-note">
+                  You will get updates on your WhatsApp • By proceeding you agree to{' '}
+                  <strong>VITALIS-GENQUANTAA</strong> Enrollment Guidelines &amp; Privacy Policy.
+                </div>
+
+                <button
+                  type="button"
+                  className="btn btn-crimson"
+                  style={{ width: '100%', padding: '12px 18px', fontSize: '0.94rem' }}
+                  disabled={paying}
+                  onClick={handleCashfreePayment}
+                >
+                  {paying ? <Loader2 size={16} /> : <CreditCard size={16} />}
+                  {paying
+                    ? 'Connecting to Cashfree...'
+                    : `Pay ₹${INITIAL_REGISTRATION_FEE_INR} & Reserve Seat →`}
+                </button>
+
+                <button
+                  type="submit"
+                  className="btn btn-whatsapp"
+                  style={{ width: '100%' }}
+                >
+                  <MessageCircle size={15} />
+                  Send Inquiry on WhatsApp
+                </button>
+              </form>
+            </div>
+
+            <div className="funnel-bonus-section">
+              <div className="funnel-bonus-eyebrow">Early-Bird Career Advantage</div>
+              <h3 className="funnel-bonus-heading">
+                Register Before Deadline to Unlock Bonuses Worth ₹12,500
+              </h3>
+
+              <div className="funnel-bonus-grid">
+                {EARLY_BIRD_BONUSES.map((b) => (
+                  <div key={b.label} className="funnel-bonus-card">
+                    <span className="funnel-bonus-pill">{b.label}</span>
+                    <div className="funnel-bonus-title">{b.title}</div>
+                    <p className="funnel-bonus-desc">{b.desc}</p>
+                    <div className="funnel-bonus-value">Worth {b.value} • Included Free</div>
+                  </div>
+                ))}
+              </div>
+
+              <p className="funnel-cert-line">
+                <Award size={17} color="#a51c30" style={{ flexShrink: 0 }} />
+                <span>
+                  Includes an industry-recognized <strong>VITALIS-GENQUANTAA Completion Certificate</strong>, LMS Portal Access &amp; Placement Support.
+                </span>
+              </p>
+            </div>
+          </>
+        )}
+      </div>
+
+      <div className="funnel-trust-band">
+        <div className="funnel-trust-grid">
+          <div className="funnel-trust-col">
+            <ShieldCheck size={26} color="#0f626c" />
+            <strong>Your Data is Safe With Us</strong>
+            <span>Strict student &amp; applicant privacy protection</span>
+          </div>
+          <div className="funnel-trust-col">
+            <Award size={26} color="#b4822c" />
+            <strong>Verified Career Support</strong>
+            <span>T-Hub mentor screening &amp; placement guidance</span>
+          </div>
+          <div className="funnel-trust-col">
+            <CheckCircle2 size={26} color="#a51c30" />
+            <strong>100% Tuition Adjustable</strong>
+            <span>₹{INITIAL_REGISTRATION_FEE_INR} credited toward cohort fee</span>
+          </div>
+          <div className="funnel-trust-col">
+            <Lock size={26} color="#0f626c" />
+            <strong>100% Secure Checkout</strong>
+            <span>Processed via Cashfree; card/UPI details never stored</span>
+          </div>
         </div>
       </div>
     </div>
@@ -828,6 +981,7 @@ export function PaymentReturnModal({ orderId, onClose }) {
                 Order ID: <strong>{order?.order_id}</strong> • Amount:{' '}
                 <strong>₹{order?.order_amount} {order?.order_currency}</strong>
               </p>
+              {order?.paid && <ReferralUnlockCard orderId={order.order_id} />}
               <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
                 <a
                   href={LMS_PORTAL_URL}

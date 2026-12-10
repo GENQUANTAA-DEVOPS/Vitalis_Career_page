@@ -85,10 +85,27 @@ export default function App() {
   const [inquiryProgramme, setInquiryProgramme] = useState(undefined);
   const [leadModalMode, setLeadModalMode] = useState(null);
   const [returnOrderId, setReturnOrderId] = useState('');
+  const [appliedReferralCode, setAppliedReferralCode] = useState(() => {
+    try {
+      return window.sessionStorage.getItem('vitalis_ref_code') || '';
+    } catch {
+      return '';
+    }
+  });
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const oid = params.get('order_id');
+    const refParam = params.get('ref');
+    if (refParam && refParam.trim()) {
+      const cleanRef = refParam.trim().slice(0, 64);
+      setAppliedReferralCode(cleanRef);
+      try {
+        window.sessionStorage.setItem('vitalis_ref_code', cleanRef);
+      } catch {
+        // Ignore storage restrictions
+      }
+    }
     if (oid) {
       setReturnOrderId(oid);
       const cleanUrl = window.location.pathname + window.location.hash;
@@ -187,6 +204,7 @@ export default function App() {
         <InquiryModal
           programmes={PROGRAMMES}
           initialProgramme={inquiryProgramme}
+          initialReferralCode={appliedReferralCode}
           onClose={() => setInquiryProgramme(undefined)}
         />
       )}
