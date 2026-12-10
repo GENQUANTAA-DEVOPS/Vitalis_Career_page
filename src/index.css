@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: 'Inter', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-jakarta: 'Plus Jakarta Sans', 'Source Serif 4', system-ui, sans-serif;
+  --font-jetbrains: 'JetBrains Mono', monospace;
+}
