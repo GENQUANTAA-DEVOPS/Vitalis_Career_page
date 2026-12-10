@@ -1,5 +1,5 @@
 import React, { useMemo, useState, useEffect } from 'react';
-import { PROGRAMMES } from '../data/curriculumData';
+import { PROGRAMMES, BEGINNER_COURSES } from '../data/curriculumData';
 import HeroSection from '../components/HeroSection';
 import LearningPillars from '../components/LearningPillars';
 import ProgramCatalog from '../components/ProgramCatalog';
@@ -8,7 +8,11 @@ import SyllabusExplorer from '../components/SyllabusExplorer';
 import ToolsShowcase from '../components/ToolsShowcase';
 import AcademicFrameworkSection from '../components/AcademicFrameworkSection';
 import DemoRegisterBanner from '../components/DemoRegisterBanner';
-import { DemoWelcomeModal, FloatingScrollDemoCard } from '../components/DemoPopupWidgets';
+import {
+  DemoWelcomeModal,
+  FloatingScrollDemoCard,
+  BatchSundaySpotlight,
+} from '../components/DemoPopupWidgets';
 
 export default function AcademyPage({
   onPreRegister,
@@ -135,6 +139,8 @@ export default function AcademyPage({
 
       <main>
         <HeroSection onPreRegister={() => onPreRegister(null)} />
+
+        <BatchSundaySpotlight onApplyNow={() => onPreRegister(BEGINNER_COURSES[0])} />
 
         <LearningPillars />
 

@@ -267,7 +267,7 @@ export function InquiryModal({ programmes, initialProgramme, initialReferralCode
     isDemoInitial
       ? 'demo'
       : initialProgramme
-        ? String(initialProgramme.id)
+        ? String(typeof initialProgramme === 'string' ? initialProgramme : initialProgramme.id)
         : String(programmes[0].id),
   );
   const [name, setName] = useState('');

@@ -2090,6 +2090,114 @@ img {
   color: rgba(255, 255, 255, 0.84);
 }
 
+/* Home Entry Batch Starting Sunday Funnel Popup */
+.batch-funnel-modal {
+  max-width: 1060px;
+  position: relative;
+  overflow: hidden;
+  max-height: 92vh;
+}
+
+.batch-funnel-grid {
+  display: grid;
+  grid-template-columns: 1.48fr 1fr;
+  align-items: stretch;
+}
+
+.batch-funnel-img-wrap {
+  cursor: pointer;
+  background: #ffffff;
+  border-right: 1px solid var(--hbs-border);
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.batch-funnel-img {
+  width: 100%;
+  max-height: calc(90vh - 28px);
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.batch-funnel-side {
+  padding: 24px 26px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #ffffff;
+}
+
+.batch-funnel-title {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--hbs-ink);
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+
+.batch-funnel-desc {
+  font-size: 0.86rem;
+  color: var(--hbs-slate);
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+
+.batch-funnel-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.home-batch-spotlight {
+  padding: 36px 0;
+  border-bottom: 1px solid var(--hbs-border);
+}
+
+.home-batch-card {
+  background: #ffffff;
+  border: 1px solid var(--hbs-border-strong);
+  border-top: 4px solid var(--hbs-crimson);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.home-batch-poster-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+@media (max-width: 860px) {
+  .batch-funnel-modal {
+    overflow-y: auto;
+    max-width: 560px;
+  }
+
+  .batch-funnel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .batch-funnel-img-wrap {
+    border-right: none;
+    border-bottom: 1px solid var(--hbs-border);
+    padding: 10px;
+  }
+
+  .batch-funnel-img {
+    max-height: 280px;
+  }
+
+  .batch-funnel-side {
+    padding: 18px;
+  }
+}
+
 /* Opening Welcome Popup & Floating Scroll Demo Card */
 .demo-welcome-modal {
   max-width: 780px;

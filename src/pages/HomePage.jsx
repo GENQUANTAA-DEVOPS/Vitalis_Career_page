@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -27,8 +27,12 @@ import {
   VISION_MISSION,
   NETWORK_CARDS,
 } from '../data/corporateData';
-import { WHATSAPP_CONFIG } from '../data/curriculumData';
+import { WHATSAPP_CONFIG, BEGINNER_COURSES } from '../data/curriculumData';
 import { ScrollReveal } from '../components/ScrollReveal';
+import {
+  HomeBatchFunnelModal,
+  FloatingBatchFunnelCard,
+} from '../components/DemoPopupWidgets';
 
 const SERVICE_ICONS = {
   'healthcare-recruitment': <Stethoscope size={22} />,
@@ -43,8 +47,23 @@ const SERVE_ICONS = [
 ];
 
 export default function HomePage({ onOpenInquiry, onOpenLead }) {
+  const [showBatchPopup, setShowBatchPopup] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowBatchPopup(true);
+    }, 650);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <main>
+      <HomeBatchFunnelModal
+        isOpen={showBatchPopup}
+        onClose={() => setShowBatchPopup(false)}
+        onApplyNow={() => onOpenInquiry(BEGINNER_COURSES[0])}
+      />
+      <FloatingBatchFunnelCard onApplyNow={() => onOpenInquiry(BEGINNER_COURSES[0])} />
       {/* Corporate Hero */}
       <section className="hero-section corp-home-hero">
         <div className="hero-bg-layer" aria-hidden="true">
