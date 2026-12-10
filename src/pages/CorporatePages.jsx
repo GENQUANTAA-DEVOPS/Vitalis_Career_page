@@ -22,7 +22,6 @@ import {
   VISION_MISSION,
 } from '../data/corporateData';
 import { WHATSAPP_CONFIG, CONTACT_EMAIL } from '../data/curriculumData';
-import ToolsShowcase from '../components/ToolsShowcase';
 import { ScrollReveal } from '../components/ScrollReveal';
 
 export function AboutPage({ onOpenLead }) {
@@ -117,7 +116,7 @@ export function AboutPage({ onOpenLead }) {
   );
 }
 
-export function ServiceDetailPage({ onOpenInquiry, onOpenLead }) {
+export function ServiceDetailPage({ onOpenLead }) {
   const { slug } = useParams();
   const service =
     SERVICES_LIST.find((s) => s.id === slug) || SERVICES_LIST[0];
@@ -134,9 +133,15 @@ export function ServiceDetailPage({ onOpenInquiry, onOpenLead }) {
           </h1>
           <p className="hero-lead">{service.summary}</p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-            <Link to="/employers" className="btn btn-crimson">
-              Partner With Us <ArrowRight size={16} />
-            </Link>
+            {service.id === 'healthcare-recruitment' ? (
+              <a href="#employer-registration" className="btn btn-crimson">
+                Partner With Us <ArrowRight size={16} />
+              </a>
+            ) : (
+              <Link to="/services/healthcare-recruitment#employer-registration" className="btn btn-crimson">
+                Partner With Us <ArrowRight size={16} />
+              </Link>
+            )}
             <button
               type="button"
               className="btn btn-outline-light"
@@ -197,7 +202,7 @@ export function ServiceDetailPage({ onOpenInquiry, onOpenLead }) {
                   {WHY_CHOOSE_US[0].description} {WHY_CHOOSE_US[1].description}
                 </p>
               </div>
-              <Link to="/employers" className="btn btn-crimson">
+              <Link to="/services/healthcare-recruitment#employer-registration" className="btn btn-crimson">
                 Request HR Proposal <ArrowRight size={16} />
               </Link>
             </div>
@@ -205,37 +210,61 @@ export function ServiceDetailPage({ onOpenInquiry, onOpenLead }) {
         </div>
       </section>
 
-      {service.id === 'ai-it' && (
-        <>
-          <ToolsShowcase />
-          <section className="section section-stone">
-            <div className="container">
-              <div className="corp-highlight-box" style={{ background: '#ffffff' }}>
-                <div>
-                  <h3 style={{ fontSize: '1.3rem', marginBottom: 6 }}>
-                    Upskill Your Teams via VITALIS Career Development Academy
-                  </h3>
-                  <p style={{ fontSize: '0.92rem', color: 'var(--hbs-slate)' }}>
-                    Explore 9 intensive live classroom programmes covering Healthcare AI, Data
-                    Science, EHR/FHIR, Medical IoT, and Cloud Cybersecurity.
-                  </p>
+      {service.id === 'healthcare-recruitment' && (
+        <section id="employer-registration" className="section section-stone">
+          <div className="container">
+            <div className="corp-who-grid">
+              <div>
+                <div className="section-eyebrow">For Hospitals, Clinics &amp; Enterprises</div>
+                <h2 className="section-title">Partner With VITALIS-GENQUANTAA — Dedicated Hiring &amp; HR Support</h2>
+                <p className="section-desc" style={{ marginBottom: 20 }}>
+                  Build your hospital, clinical, diagnostic, or healthcare technology workforce with
+                  qualified talent and end-to-end HR operations. Whether hiring doctors, nursing
+                  teams, allied health staff, hospital administrators, or healthcare data specialists—or
+                  outsourcing payroll and HR operations—share your requirements below.
+                </p>
+
+                <div style={{ display: 'grid', gap: 12 }}>
+                  {[
+                    'Verified Clinical & Non-Medical Talent Pipelines',
+                    'End-to-End HR Consulting, Payroll & Compliance Operations',
+                    'Dedicated Recruiter Console (/careers/admin) & AI Calling Screen',
+                  ].map((pt) => (
+                    <div key={pt} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      <CheckCircle2 size={18} color="#14833e" />
+                      <span style={{ fontWeight: 600, fontSize: '0.94rem' }}>{pt}</span>
+                    </div>
+                  ))}
                 </div>
-                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                  <Link to="/academy" className="btn btn-outline-dark">
-                    Explore 9 Programmes
+
+                <div style={{ marginTop: 22 }}>
+                  <Link to="/careers/admin" className="btn btn-outline-dark btn-sm">
+                    <Building2 size={15} /> Open Recruiter Admin Console
                   </Link>
-                  <button
-                    type="button"
-                    className="btn btn-crimson"
-                    onClick={() => onOpenInquiry(null)}
-                  >
-                    Apply Now: Pay Screening Fee
-                  </button>
                 </div>
               </div>
+
+              <CorporateEnquiryForm
+                eyebrow="Employer Registration"
+                title="Submit Hiring or HR Requirement"
+                modeLabel="Employer Partnership Request"
+                fieldsConfig={{
+                  orgLabel: 'Hospital / Organization Name',
+                  orgPlaceholder: 'e.g., Apollo / Yashoda / Healthcare Organization',
+                  selectLabel: 'Primary Requirement',
+                  options: [
+                    'Healthcare Recruitment (Doctors, Nurses, Allied Health)',
+                    'Hospital Administration & Operations Staffing',
+                    'End-to-End HR Consulting, Payroll & Outsourcing',
+                    'Hire VITALIS Academy Trained Graduates',
+                  ],
+                  msgPlaceholder: 'Number of roles, location, timeline, or HR scope...',
+                  submitLabel: 'Submit Employer Partnership Request',
+                }}
+              />
             </div>
-          </section>
-        </>
+          </div>
+        </section>
       )}
     </main>
   );
@@ -390,82 +419,6 @@ function CorporateEnquiryForm({ title, eyebrow, modeLabel, fieldsConfig }) {
   );
 }
 
-export function EmployersPage() {
-  return (
-    <main>
-      <section className="corp-page-banner">
-        <div className="container">
-          <div className="section-eyebrow" style={{ color: '#f4d38a' }}>
-            Employer Partnerships &amp; Workforce Solutions
-          </div>
-          <h1 className="hero-title" style={{ fontSize: 'clamp(2rem, 3.2vw, 2.8rem)' }}>
-            Partner With VITALIS-GENQUANTAA
-          </h1>
-          <p className="hero-lead" style={{ marginBottom: 0 }}>
-            Build your hospital, clinical, diagnostic, or technology workforce with qualified talent
-            and end-to-end HR operations.
-          </p>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <div className="corp-who-grid">
-            <div>
-              <div className="section-eyebrow">For Hospitals, Clinics &amp; Enterprises</div>
-              <h2 className="section-title">Dedicated Hiring &amp; HR Support</h2>
-              <p className="section-desc" style={{ marginBottom: 20 }}>
-                Whether hiring doctors, nursing teams, allied health staff, hospital administrators,
-                or healthcare AI engineers—or outsourcing payroll and HR operations—share your
-                requirements below.
-              </p>
-
-              <div style={{ display: 'grid', gap: 12 }}>
-                {[
-                  'Verified Clinical & Non-Medical Talent Pipelines',
-                  'End-to-End HR Consulting, Payroll & Compliance Operations',
-                  'Dedicated Recruiter Console (/careers/admin) & AI Calling Screen',
-                ].map((pt) => (
-                  <div key={pt} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <CheckCircle2 size={18} color="#14833e" />
-                    <span style={{ fontWeight: 600, fontSize: '0.94rem' }}>{pt}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div style={{ marginTop: 22 }}>
-                <Link to="/careers/admin" className="btn btn-outline-dark btn-sm">
-                  <Building2 size={15} /> Open Recruiter Admin Console
-                </Link>
-              </div>
-            </div>
-
-            <CorporateEnquiryForm
-              eyebrow="Employer Registration"
-              title="Submit Hiring or HR Requirement"
-              modeLabel="Employer Partnership Request"
-              fieldsConfig={{
-                orgLabel: 'Hospital / Organization Name',
-                orgPlaceholder: 'e.g., Apollo / Yashoda / Tech Enterprise',
-                selectLabel: 'Primary Requirement',
-                options: [
-                  'Healthcare Recruitment (Doctors, Nurses, Allied Health)',
-                  'Hospital Administration & Operations Staffing',
-                  'End-to-End HR Consulting, Payroll & Outsourcing',
-                  'Healthcare AI & IT Staffing / Technology Consulting',
-                  'Hire VITALIS Academy Trained Graduates',
-                ],
-                msgPlaceholder: 'Number of roles, location, timeline, or HR scope...',
-                submitLabel: 'Submit Employer Partnership Request',
-              }}
-            />
-          </div>
-        </div>
-      </section>
-    </main>
-  );
-}
-
 export function ContactPage() {
   return (
     <main>
@@ -542,7 +495,6 @@ export function ContactPage() {
                   'End-to-End HR Services',
                   'Healthcare Recruitment & Staffing',
                   'Career Development Academy Admissions',
-                  'AI & IT Solutions',
                   'Employer / Hospital Partnership',
                 ],
                 msgPlaceholder: 'How can VITALIS-GENQUANTAA help you?',

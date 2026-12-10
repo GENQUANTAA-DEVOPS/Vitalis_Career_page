@@ -57,10 +57,9 @@ export default function SiteFooter() {
                 <Link to="/services/hr">HR Consulting &amp; Outsourcing</Link>
               </li>
               <li>
-                <Link to="/services/healthcare-recruitment">Healthcare Recruitment</Link>
-              </li>
-              <li>
-                <Link to="/services/ai-it">AI &amp; IT Solutions</Link>
+                <Link to="/services/healthcare-recruitment">
+                  Recruitment &amp; Employer Solutions
+                </Link>
               </li>
             </ul>
           </div>
@@ -80,7 +79,9 @@ export default function SiteFooter() {
                 <Link to="/careers/admin">Recruiter Admin Console</Link>
               </li>
               <li>
-                <Link to="/employers">Employer Registration / Partner With Us</Link>
+                <Link to="/services/healthcare-recruitment#employer-registration">
+                  Employer Registration / Partner With Us
+                </Link>
               </li>
               <li>
                 <Link to="/contact">Contact Us</Link>

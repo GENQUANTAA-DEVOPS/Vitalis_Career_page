@@ -8,7 +8,6 @@ import AcademyPage from './pages/AcademyPage';
 import {
   AboutPage,
   ServiceDetailPage,
-  EmployersPage,
   ContactPage,
 } from './pages/CorporatePages';
 import { CareersPortal } from './components/CareersPortal';
@@ -38,14 +37,9 @@ const ROUTE_SEO = {
       'HR consulting, payroll operations, policy compliance, employee engagement, and performance management tailored for healthcare institutions and enterprises.',
   },
   '/services/healthcare-recruitment': {
-    title: 'Healthcare Recruitment & Clinical Staffing | VITALIS-GENQUANTAA',
+    title: 'Recruitment & Employer Solutions | VITALIS-GENQUANTAA',
     description:
-      'Connecting hospitals, clinics, and diagnostic centres with qualified doctors, nurses, allied health specialists, and hospital administrators.',
-  },
-  '/services/ai-it': {
-    title: 'Healthcare AI & IT Solutions | VITALIS-GENQUANTAA',
-    description:
-      'AI-driven HR automation, healthcare IT staffing, digital transformation, and healthcare technology consulting.',
+      'Connecting hospitals, clinics, and diagnostic centres with qualified doctors, nurses, allied health specialists, and dedicated employer hiring & HR support.',
   },
   '/academy': {
     title: 'VITALIS Academy | 9 Healthcare AI, Data, EHR & IoT Programmes (2026–2027)',
@@ -57,11 +51,6 @@ const ROUTE_SEO = {
     description:
       'Browse open clinical, nursing, diagnostics, hospital operations, and healthcare AI positions across CuraQuantis clinics and partner hospitals.',
   },
-  '/employers': {
-    title: 'Partner With Us — Employer Registration | VITALIS-GENQUANTAA',
-    description:
-      'Register your hospital or enterprise hiring and HR outsourcing requirements with VITALIS-GENQUANTAA.',
-  },
   '/contact': {
     title: 'Contact Us | VITALIS-GENQUANTAA (T-Hub, Hyderabad)',
     description:
@@ -70,9 +59,18 @@ const ROUTE_SEO = {
 };
 
 function ScrollToTopOnRoute() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (hash) {
+      setTimeout(() => {
+        const target = document.getElementById(hash.slice(1));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 100);
+    } else {
+      window.scrollTo(0, 0);
+    }
     const meta = ROUTE_SEO[pathname] || ROUTE_SEO['/'];
     document.title = meta.title;
     const descTag = document.querySelector('meta[name="description"]');
@@ -81,7 +79,7 @@ function ScrollToTopOnRoute() {
     if (canonical) {
       canonical.setAttribute('href', `https://www.vitalisgenquantaa.com${pathname === '/' ? '/' : pathname}`);
     }
-  }, [pathname]);
+  }, [pathname, hash]);
   return null;
 }
 
@@ -147,13 +145,12 @@ export default function App() {
           element={<AboutPage onOpenLead={(mode) => setLeadModalMode(mode)} />}
         />
         <Route
+          path="/services/ai-it"
+          element={<Navigate to="/" replace />}
+        />
+        <Route
           path="/services/:slug"
-          element={
-            <ServiceDetailPage
-              onOpenInquiry={(prog) => setInquiryProgramme(prog)}
-              onOpenLead={(mode) => setLeadModalMode(mode)}
-            />
-          }
+          element={<ServiceDetailPage onOpenLead={(mode) => setLeadModalMode(mode)} />}
         />
         <Route
           path="/academy"
@@ -168,7 +165,10 @@ export default function App() {
         />
         <Route path="/careers" element={<CareersPortal />} />
         <Route path="/careers/admin" element={<AdminDashboard />} />
-        <Route path="/employers" element={<EmployersPage />} />
+        <Route
+          path="/employers"
+          element={<Navigate to="/services/healthcare-recruitment#employer-registration" replace />}
+        />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

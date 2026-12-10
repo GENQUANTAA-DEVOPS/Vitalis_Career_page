@@ -5,7 +5,6 @@ import {
   Briefcase,
   Stethoscope,
   GraduationCap,
-  Cpu,
   Building2,
   UserCheck,
   Users,
@@ -36,7 +35,6 @@ const SERVICE_ICONS = {
   hr: <Briefcase size={22} />,
   'healthcare-recruitment': <Stethoscope size={22} />,
   'career-development': <GraduationCap size={22} />,
-  'ai-it': <Cpu size={22} />,
 };
 
 const SERVE_ICONS = [
@@ -76,7 +74,10 @@ export default function HomePage({ onOpenInquiry, onOpenLead }) {
                 <Link to="/careers" className="btn btn-outline-light">
                   Explore Open Careers
                 </Link>
-                <Link to="/employers" className="btn btn-outline-light">
+                <Link
+                  to="/services/healthcare-recruitment#employer-registration"
+                  className="btn btn-outline-light"
+                >
                   Partner With Us
                 </Link>
                 <a
@@ -125,13 +126,17 @@ export default function HomePage({ onOpenInquiry, onOpenLead }) {
                     Doctors, nurses, allied health, hospital ops &amp; healthcare AI jobs.
                   </p>
                 </Link>
-                <Link to="/employers" className="track-summary-box" style={{ display: 'block' }}>
+                <Link
+                  to="/services/healthcare-recruitment#employer-registration"
+                  className="track-summary-box"
+                  style={{ display: 'block' }}
+                >
                   <div className="track-summary-top">
-                    <span className="track-summary-title">HR &amp; AI/IT Solutions</span>
+                    <span className="track-summary-title">Recruitment &amp; HR Solutions</span>
                     <span className="track-summary-hours">Employers →</span>
                   </div>
                   <p className="track-summary-sub">
-                    End-to-end HR outsourcing, hospital staffing &amp; digital transformation.
+                    Hospital clinical staffing, employer registration &amp; end-to-end HR operations.
                   </p>
                 </Link>
               </div>
@@ -193,12 +198,12 @@ export default function HomePage({ onOpenInquiry, onOpenLead }) {
             <div className="section-eyebrow">2. Our Services</div>
             <h2 className="section-title">Integrated Workforce &amp; Technology Pillars</h2>
             <p className="section-desc">
-              Four specialized divisions operating under one roof to empower healthcare
-              organizations, clinical professionals, and technology talent.
+              Three integrated divisions operating under one roof to empower healthcare
+              organizations, clinical professionals, and career aspirants.
             </p>
           </ScrollReveal>
 
-          <div className="corp-services-grid">
+          <div className="corp-three-grid">
             {SERVICES_LIST.map((srv, idx) => (
               <ScrollReveal
                 key={srv.id}

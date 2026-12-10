@@ -21,10 +21,8 @@ export default function SiteHeader({ onOpenInquiry, onOpenLead }) {
     { to: '/', label: 'Home', end: true },
     { to: '/about', label: 'About Us' },
     { to: '/services/hr', label: 'HR Services' },
-    { to: '/services/healthcare-recruitment', label: 'Healthcare' },
+    { to: '/services/healthcare-recruitment', label: 'Recruitment' },
     { to: '/academy', label: 'Academy' },
-    { to: '/services/ai-it', label: 'AI & IT' },
-    { to: '/employers', label: 'Employers' },
     { to: '/careers', label: 'Careers' },
     { to: '/contact', label: 'Contact Us' },
   ];

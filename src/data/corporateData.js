@@ -3,7 +3,7 @@ export const CORPORATE_INFO = {
   taglineBanner: 'PEOPLE • HEALTHCARE • TECHNOLOGY',
   heroHeadline: 'Empowering Healthcare. Connecting Talent. Transforming Careers.',
   heroSubheadline:
-    'End-to-End HR Services | Healthcare Recruitment | Career Development | AI & IT Solutions',
+    'End-to-End HR Services | Healthcare Recruitment & Staffing | Career Development Academy',
   heroLead:
     'We bring healthcare organizations, skilled professionals and technology together through integrated workforce solutions, strategic HR services and career development initiatives.',
   pillarsBadges: ['Healthcare Focused', 'People Centric', 'Technology Driven'],
@@ -49,17 +49,17 @@ export const SERVICES_LIST = [
   {
     id: 'healthcare-recruitment',
     route: '/services/healthcare-recruitment',
-    title: 'Healthcare Recruitment',
+    title: 'Recruitment & Employer Solutions',
     summary:
-      'Connecting healthcare institutions with qualified, competent and dedicated healthcare professionals.',
+      'Connecting hospitals, clinics, diagnostic centres, and healthcare enterprises with qualified clinical, non-medical, and digital talent.',
     items: [
       'Doctors and specialists',
       'Nurses and nursing staff',
       'Allied health professionals',
-      'Hospital administration',
-      'Medical and non-medical staffing',
+      'Hospital administration & operations',
+      'Medical, non-medical & employer staffing',
     ],
-    ctaLabel: 'Explore Recruitment',
+    ctaLabel: 'Explore Recruitment & Partner',
   },
   {
     id: 'career-development',
@@ -75,21 +75,6 @@ export const SERVICES_LIST = [
     ],
     ctaLabel: 'Explore Academy Programmes',
   },
-  {
-    id: 'ai-it',
-    route: '/services/ai-it',
-    title: 'AI & IT Solutions',
-    summary:
-      'Leveraging technology and innovation to enable smarter workforce and business operations.',
-    items: [
-      'AI-driven HR solutions',
-      'Healthcare IT staffing',
-      'Digital transformation & IT recruitment',
-      'Technology consulting',
-      'AI and digital skills development',
-    ],
-    ctaLabel: 'Explore AI & IT Services',
-  },
 ];
 
 export const WHO_WE_SERVE = [
@@ -97,7 +82,7 @@ export const WHO_WE_SERVE = [
     title: 'For Healthcare Organizations',
     description:
       'We help hospitals, clinics, diagnostic centres and healthcare institutions find the right talent, streamline HR operations and strengthen workforce capabilities.',
-    route: '/employers',
+    route: '/services/healthcare-recruitment#employer-registration',
     cta: 'Partner With Us',
   },
   {
@@ -115,11 +100,11 @@ export const WHO_WE_SERVE = [
     cta: 'Explore Career Academy',
   },
   {
-    title: 'For IT & Corporate Organizations',
+    title: 'For Corporate & HR Teams',
     description:
-      'We provide talent acquisition, HR support and technology workforce solutions to help businesses grow.',
-    route: '/services/ai-it',
-    cta: 'AI & IT Solutions',
+      'We provide end-to-end HR consulting, payroll operations, compliance support, and workforce solutions to help organizations grow.',
+    route: '/services/hr',
+    cta: 'Explore HR Services',
   },
 ];
 
@@ -191,7 +176,7 @@ export const NETWORK_CARDS = [
     audience: 'For Employers',
     description: 'Build your workforce with the right people and the right HR solutions.',
     cta: 'Partner With Us',
-    route: '/employers',
+    route: '/services/healthcare-recruitment#employer-registration',
   },
   {
     audience: 'For Healthcare Professionals',
