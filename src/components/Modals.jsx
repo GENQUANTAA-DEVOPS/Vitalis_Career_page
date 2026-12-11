@@ -1010,9 +1010,7 @@ export function LeadCaptureModal({ mode, programmes, onClose }) {
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [programmeTitle, setProgrammeTitle] = useState(programmes[0]?.title || '');
-  const [consultType, setConsultType] = useState(
-    'In-Person Campus Visit (The Pharma Patashala, Miyapur, Hyderabad)',
-  );
+  const [consultType, setConsultType] = useState('In-Person Campus Visit (Hyderabad)');
   const [notes, setNotes] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -1214,7 +1212,7 @@ export function LeadCaptureModal({ mode, programmes, onClose }) {
                     value={consultType}
                     onChange={(e) => setConsultType(e.target.value)}
                   >
-                    <option>In-Person Campus Visit (The Pharma Patashala, Miyapur, Hyderabad)</option>
+                    <option>In-Person Campus Visit (Hyderabad)</option>
                     <option>Live Video / Online Counseling</option>
                     <option>Phone Callback from Academic Advisor</option>
                   </select>

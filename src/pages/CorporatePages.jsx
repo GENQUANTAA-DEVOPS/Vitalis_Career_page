@@ -447,24 +447,10 @@ export function ContactPage() {
                 <div className="corp-contact-tile">
                   <MapPin size={20} color="#0f626c" />
                   <div>
-                    <div className="corp-ct-label">Corporate Office</div>
+                    <div className="corp-ct-label">Office Address</div>
                     <div className="corp-ct-val">{CORPORATE_INFO.contact.location}</div>
                   </div>
                 </div>
-                <a
-                  href={CORPORATE_INFO.contact.trainingMapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="corp-contact-tile"
-                >
-                  <MapPin size={20} color="#a51c30" style={{ flexShrink: 0 }} />
-                  <div>
-                    <div className="corp-ct-label">Training Centre Address (Miyapur)</div>
-                    <div className="corp-ct-val" style={{ fontSize: '0.88rem', lineHeight: 1.45 }}>
-                      {CORPORATE_INFO.contact.trainingLocation}
-                    </div>
-                  </div>
-                </a>
                 <a
                   href={`https://${CORPORATE_INFO.contact.website}`}
                   target="_blank"

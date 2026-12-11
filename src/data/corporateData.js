@@ -15,10 +15,6 @@ export const CORPORATE_INFO = {
     phoneDisplay: '+91 7036955133',
     phoneRaw: '7036955133',
     location: 'T-Hub, Hyderabad',
-    trainingLocation:
-      'The Pharma Patashala, Rama Enclave, 3rd Floor, Opp: HDFC Bank, IDA Bollaram Road, Miyapur, Hyderabad, PIN-500049',
-    trainingMapUrl:
-      'https://www.google.com/maps/search/?api=1&query=The+Pharma+Patashala+Rama+Enclave+IDA+Bollaram+Road+Miyapur+Hyderabad+500049',
     website: 'www.vitalisgenquantaa.com',
   },
 };
@@ -181,65 +177,107 @@ export const NETWORK_CARDS = [
   },
 ];
 
-export const TRAINING_CAMPUS_SPACES = [
+export const CAMPUS_FACILITIES = [
+  'NSDC Registered • Lifesciences SDC Qualified Facility',
+  '700+ Recruitments Done (Pharma & Lifesciences)',
+  '3 Training Rooms (40-Seater Each)',
+  '3 Interview Rooms',
+  '1 MD Cabin',
+  '1 Campus Canteen',
+  '1 Reception at Entrance',
+];
+
+export const ACCREDITATION_METRICS = [
   {
-    image: '/images/campus/campus-building.jpg',
-    title: 'Training Campus Building',
-    subtitle: 'The Pharma Patashala • Rama Enclave, 3rd Floor, Miyapur',
-    featured: true,
+    stat: 'NSDC & LSSSDC',
+    title: 'Registered & Qualified Facility',
+    desc: 'National Skill Development Corporation registered & Lifesciences Skill Development Center qualified training facility.',
   },
   {
+    stat: '700+',
+    title: 'Recruitments Till Date',
+    desc: 'Over 700 successful recruitments completed across leading Pharma and Lifesciences organizations.',
+  },
+  {
+    stat: 'Expert Faculty',
+    title: 'Well-Equipped Trainers',
+    desc: 'Seasoned industry trainers delivering classroom theory, practical workflows, and hands-on diagnostic instrumentation.',
+  },
+  {
+    stat: 'Career Support',
+    title: 'Placement Assistance Provided',
+    desc: 'Structured CV clinics, 3 dedicated mock-interview rooms, and direct employer hiring pipelines.',
+  },
+];
+
+export const TESTIMONIAL_CARDS = [
+  {
+    quote:
+      'The 40-seater interactive classrooms, structured interview room practice, and real instrumentation exposure gave me complete confidence to clear technical screening rounds.',
+    role: 'Placed Candidate — Lifesciences & Quality Control Track',
+    tag: 'Verified Cohort Outcome',
+  },
+  {
+    quote:
+      'Trainers explain concepts from fundamentals with hands-on practical clarity. The dedicated placement assistance team actively coordinates employer interviews until onboarding.',
+    role: 'Placed Graduate — Pharma & Healthcare Operations',
+    tag: 'Placement Support',
+  },
+  {
+    quote:
+      'Graduates trained at an NSDC-registered, Lifesciences Skill Development Center qualified facility arrive job-ready—saving our hiring panels weeks of onboarding time.',
+    role: 'Hiring Partner — Pharma & Lifesciences Recruitment',
+    tag: 'Employer Feedback',
+  },
+];
+
+export const TRAINING_CAMPUS_SPACES = [
+  {
     image: '/images/campus/campus-classroom-1.jpg',
-    title: 'Instructor-Led Classroom Cohort',
-    subtitle: 'Interactive smart projection & live practical guidance',
+    title: '3 Training Rooms (40-Seater Each)',
+    subtitle: 'Spacious 40-seat interactive projector classrooms for live cohorts',
   },
   {
     image: '/images/campus/campus-classroom-2.jpg',
-    title: 'Live Seminar & Quality Training Hall',
-    subtitle: 'Hands-on laboratory SOPs & domain case workshops',
+    title: '40-Seater Practical Training Hall',
+    subtitle: 'Instructor-led clinical diagnostic & healthcare technology sessions',
   },
   {
     image: '/images/campus/campus-conference.jpg',
-    title: 'Executive Mentorship & Interview Room',
-    subtitle: '1-on-1 career counseling & mock interview preparation',
+    title: '3 Dedicated Interview Rooms',
+    subtitle: 'Mock interviews, candidate screening & employer hiring panels',
   },
   {
     image: '/images/campus/campus-reception.jpg',
-    title: 'Student Admissions & Support Desk',
-    subtitle: 'Dedicated campus onboarding & cohort assistance',
-  },
-  {
-    image: '/images/campus/campus-leadership.jpg',
-    title: 'VITALIS × The Pharma Patashala',
-    subtitle: 'Training leadership & industry collaboration wall, Miyapur',
-    portrait: true,
+    title: '1 Reception at Entrance, MD Cabin & Campus Canteen',
+    subtitle: 'Welcoming front reception, executive MD cabin & on-campus canteen',
   },
 ];
 
 export const LAB_EQUIPMENTS = [
   {
-    image: '/images/campus/eq-dissolution-tester.jpg',
-    name: 'Electrolab Dissolution Tester',
-    spec: 'Drug release & solid-dosage analytical testing',
+    image: '/images/campus/diag-hematology.jpg',
+    name: 'Automated 5-Part Hematology Analyzer',
+    spec: 'Complete blood count (CBC), VCS cell counting & differential profiling',
   },
   {
-    image: '/images/campus/eq-uv-spectrophotometer.jpg',
-    name: 'UV-Visible Spectrophotometer',
-    spec: 'Quantitative assay & spectral absorbance analysis',
+    image: '/images/campus/diag-biochemistry.jpg',
+    name: 'Clinical Biochemistry Auto-Analyzer',
+    spec: 'High-throughput liver, renal, lipid & photometric metabolic assays',
   },
   {
-    image: '/images/campus/eq-karl-fischer.jpg',
-    name: 'Analab Karl Fischer Titrator',
-    spec: 'Precision moisture determination & QC titration',
+    image: '/images/campus/diag-clia-immunoassay.jpg',
+    name: 'CLIA Immunoassay System',
+    spec: 'Chemiluminescence testing for hormones, cardiac & tumor markers',
   },
   {
-    image: '/images/campus/eq-hanna-ph-meter.jpg',
-    name: 'Hanna Benchtop pH / ISE Meter',
-    spec: 'High-accuracy pH, conductivity & buffer calibration',
+    image: '/images/campus/diag-rt-pcr.jpg',
+    name: 'Real-Time PCR Molecular System',
+    spec: 'Quantitative nucleic acid testing, viral load & infectious panels',
   },
   {
-    image: '/images/campus/eq-erweka-friability.jpg',
-    name: 'Erweka Tablet Friability Tester',
-    spec: 'Mechanical tablet durability & GMP physical QC',
+    image: '/images/campus/diag-3t-mri.jpg',
+    name: '3.0 Tesla Wide-Bore MRI Scanner',
+    spec: 'High-field neuroimaging, cardiac MRI & cross-sectional radiology',
   },
 ];

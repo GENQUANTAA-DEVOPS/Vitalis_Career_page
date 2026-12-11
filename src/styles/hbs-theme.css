@@ -3947,10 +3947,31 @@ img {
   flex-wrap: wrap;
 }
 
+.campus-facilities-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.campus-facility-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--hbs-warm);
+  border: 1px solid var(--hbs-border-strong);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--hbs-ink);
+  box-shadow: var(--shadow-xs);
+}
+
 .campus-gallery-grid {
   display: grid;
-  grid-template-columns: 1.35fr 1fr 1fr 1.15fr;
-  grid-auto-rows: 210px;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 230px;
   gap: 16px;
   margin-bottom: 34px;
 }
@@ -3962,16 +3983,6 @@ img {
   border: 1px solid var(--hbs-border);
   background: #ffffff;
   box-shadow: var(--shadow-sm);
-}
-
-.campus-photo-card.featured {
-  grid-column: 1;
-  grid-row: 1 / span 2;
-}
-
-.campus-photo-card.featured-portrait {
-  grid-column: 4;
-  grid-row: 1 / span 2;
 }
 
 .campus-photo-img {
@@ -4076,37 +4087,110 @@ img {
   line-height: 1.45;
 }
 
+.accreditation-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.accreditation-card {
+  background: var(--hbs-warm);
+  border: 1px solid var(--hbs-border-strong);
+  border-top: 3px solid var(--hbs-crimson);
+  border-radius: 6px;
+  padding: 16px 16px 18px;
+  box-shadow: var(--shadow-xs);
+}
+
+.accreditation-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--hbs-crimson);
+  margin-bottom: 6px;
+}
+
+.accreditation-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--hbs-ink);
+  margin-bottom: 5px;
+}
+
+.accreditation-desc {
+  font-size: 0.81rem;
+  color: var(--hbs-slate);
+  line-height: 1.5;
+}
+
+.testimonials-band {
+  margin-top: 40px;
+  padding-top: 34px;
+  border-top: 1px solid var(--hbs-border);
+}
+
+.testimonial-card {
+  background: #ffffff;
+  border: 1px solid var(--hbs-border);
+  border-left: 4px solid var(--hbs-gold);
+  border-radius: 6px;
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.testimonial-tag {
+  display: inline-block;
+  width: fit-content;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hbs-teal);
+  background: #eff7f8;
+  border: 1px solid #cce3e6;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.testimonial-quote {
+  font-size: 0.89rem;
+  color: var(--hbs-charcoal);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.testimonial-author {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--hbs-ink);
+  padding-top: 10px;
+  border-top: 1px solid var(--hbs-border);
+}
+
 @media (max-width: 1080px) {
   .equipment-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 
+  .accreditation-grid,
   .campus-gallery-grid {
     grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: 220px;
   }
 
-  .campus-photo-card.featured {
-    grid-column: 1;
-    grid-row: auto;
-    height: 290px;
-  }
-
-  .campus-photo-card.featured-portrait {
-    grid-column: 2;
-    grid-row: auto;
-    height: 290px;
-  }
-}
-
-@media (max-width: 860px) {
   .campus-gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: 220px;
+    grid-auto-rows: 230px;
   }
 }
 
 @media (max-width: 600px) {
+  .accreditation-grid,
   .campus-gallery-grid,
   .equipment-grid {
     grid-template-columns: 1fr;
@@ -4114,12 +4198,5 @@ img {
 
   .campus-gallery-grid {
     grid-auto-rows: 220px;
-  }
-
-  .campus-photo-card.featured,
-  .campus-photo-card.featured-portrait {
-    grid-column: auto;
-    grid-row: auto;
-    height: 320px;
   }
 }

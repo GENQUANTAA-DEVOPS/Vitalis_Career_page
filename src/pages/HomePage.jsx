@@ -16,8 +16,9 @@ import {
   MapPin,
   Globe,
   MessageCircle,
-  ExternalLink,
   Microscope,
+  Award,
+  Quote,
 } from 'lucide-react';
 import {
   CORPORATE_INFO,
@@ -28,6 +29,9 @@ import {
   OUR_APPROACH,
   VISION_MISSION,
   NETWORK_CARDS,
+  CAMPUS_FACILITIES,
+  ACCREDITATION_METRICS,
+  TESTIMONIAL_CARDS,
   TRAINING_CAMPUS_SPACES,
   LAB_EQUIPMENTS,
 } from '../data/corporateData';
@@ -381,44 +385,44 @@ export default function HomePage({ onOpenInquiry, onOpenLead }) {
       <section className="section" id="training-campus">
         <div className="container">
           <ScrollReveal className="section-header">
-            <div className="section-eyebrow">Training Centre &amp; Laboratory Infrastructure</div>
+            <div className="section-eyebrow">
+              NSDC Registered • Lifesciences SDC Qualified Facility
+            </div>
             <h2 className="section-title">
-              Real Classrooms, Analytical Labs &amp; Practical Instruments
+              700+ Recruitments, Qualified Training Classrooms &amp; Diagnostic Labs
             </h2>
             <p className="section-desc">
-              Experience classroom-led training and hands-on laboratory instrumentation at our
-              Hyderabad Training Centre equipped for clinical, pharmaceutical, and analytical
-              excellence.
+              A National Skill Development Corporation registered &amp; Lifesciences Skill Development
+              Center qualified facility with well-equipped trainers, dedicated placement assistance,
+              and NABL-standard diagnostic workflows.
             </p>
           </ScrollReveal>
 
-          <div className="campus-address-bar">
-            <div className="campus-address-meta">
-              <MapPin size={22} color="#a51c30" style={{ flexShrink: 0, marginTop: 2 }} />
-              <div>
-                <div className="campus-address-label">Hyderabad Training Centre Address</div>
-                <div className="campus-address-text">
-                  {CORPORATE_INFO.contact.trainingLocation}
+          <div className="accreditation-grid">
+            {ACCREDITATION_METRICS.map((item, idx) => (
+              <ScrollReveal
+                key={item.title}
+                variant="up"
+                delay={idx * 55}
+                className="accreditation-card"
+              >
+                <div className="accreditation-stat">
+                  <Award size={15} color="#a51c30" />
+                  <span>{item.stat}</span>
                 </div>
-              </div>
-            </div>
-            <div className="campus-address-actions">
-              <a
-                href={CORPORATE_INFO.contact.trainingMapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-outline-dark btn-sm"
-              >
-                <ExternalLink size={14} /> Open in Google Maps
-              </a>
-              <button
-                type="button"
-                className="btn btn-crimson btn-sm"
-                onClick={() => onOpenLead('consult')}
-              >
-                Schedule Campus Visit <ArrowRight size={14} />
-              </button>
-            </div>
+                <h3 className="accreditation-title">{item.title}</h3>
+                <p className="accreditation-desc">{item.desc}</p>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          <div className="campus-facilities-strip">
+            {CAMPUS_FACILITIES.map((item) => (
+              <span key={item} className="campus-facility-pill">
+                <CheckCircle2 size={14} color="#14833e" />
+                {item}
+              </span>
+            ))}
           </div>
 
           <div className="campus-gallery-grid">
@@ -427,13 +431,12 @@ export default function HomePage({ onOpenInquiry, onOpenLead }) {
                 key={space.image}
                 variant="up"
                 delay={idx * 50}
-                className={`campus-photo-card ${space.featured ? 'featured' : ''} ${space.portrait ? 'featured-portrait' : ''}`}
+                className="campus-photo-card"
               >
                 <img
                   src={space.image}
                   alt={`${space.title} — ${space.subtitle}`}
                   className="campus-photo-img"
-                  style={space.portrait ? { objectPosition: 'center top' } : undefined}
                 />
                 <div className="campus-photo-caption">
                   <strong>{space.title}</strong>
@@ -447,11 +450,11 @@ export default function HomePage({ onOpenInquiry, onOpenLead }) {
             <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
               <Microscope size={20} color="#0f626c" />
               <h3 style={{ fontSize: '1.25rem', color: 'var(--hbs-ink)' }}>
-                Practical Laboratory &amp; Analytical Equipments
+                Clinical Diagnostic &amp; Imaging Equipments
               </h3>
             </div>
             <span style={{ fontSize: '0.84rem', color: 'var(--hbs-slate)', fontWeight: 600 }}>
-              Hands-on instrumentation training at our Miyapur Campus
+              Pathology, Biochemistry, Immunoassay, RT-PCR &amp; Radiology Workflows
             </span>
           </div>
 
@@ -472,6 +475,36 @@ export default function HomePage({ onOpenInquiry, onOpenLead }) {
                 </div>
               </ScrollReveal>
             ))}
+          </div>
+
+          {/* Candidate & Employer Testimonials */}
+          <div className="testimonials-band">
+            <div className="equipment-subhead" style={{ marginBottom: 18 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+                <Quote size={20} color="#a51c30" />
+                <h3 style={{ fontSize: '1.3rem', color: 'var(--hbs-ink)' }}>
+                  Candidate &amp; Placement Testimonials
+                </h3>
+              </div>
+              <span style={{ fontSize: '0.84rem', color: 'var(--hbs-slate)', fontWeight: 600 }}>
+                Backed by 700+ Pharma &amp; Lifesciences Recruitments
+              </span>
+            </div>
+
+            <div className="corp-three-grid">
+              {TESTIMONIAL_CARDS.map((t, idx) => (
+                <ScrollReveal
+                  key={t.role}
+                  variant="up"
+                  delay={idx * 60}
+                  className="testimonial-card"
+                >
+                  <div className="testimonial-tag">{t.tag}</div>
+                  <p className="testimonial-quote">“{t.quote}”</p>
+                  <div className="testimonial-author">{t.role}</div>
+                </ScrollReveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -575,25 +608,10 @@ export default function HomePage({ onOpenInquiry, onOpenLead }) {
               <div className="corp-contact-tile">
                 <MapPin size={18} color="#0f626c" />
                 <div>
-                  <div className="corp-ct-label">Corporate Office</div>
+                  <div className="corp-ct-label">Office Address</div>
                   <div className="corp-ct-val">{CORPORATE_INFO.contact.location}</div>
                 </div>
               </div>
-              <a
-                href={CORPORATE_INFO.contact.trainingMapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="corp-contact-tile"
-                style={{ gridColumn: '1 / -1' }}
-              >
-                <MapPin size={18} color="#a51c30" style={{ flexShrink: 0 }} />
-                <div>
-                  <div className="corp-ct-label">Training Centre (Miyapur)</div>
-                  <div className="corp-ct-val" style={{ fontSize: '0.86rem', lineHeight: 1.45 }}>
-                    {CORPORATE_INFO.contact.trainingLocation}
-                  </div>
-                </div>
-              </a>
               <a
                 href={`https://${CORPORATE_INFO.contact.website}`}
                 target="_blank"
