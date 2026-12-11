@@ -105,7 +105,11 @@ export default function SiteFooter() {
               </li>
               <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <MapPin size={14} color="#f4d38a" />
-                <span>{CORPORATE_INFO.contact.location}</span>
+                <span>Corporate Office: {CORPORATE_INFO.contact.location}</span>
+              </li>
+              <li style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
+                <MapPin size={14} color="#6ee7b7" style={{ flexShrink: 0, marginTop: 3 }} />
+                <span>Training Centre: {CORPORATE_INFO.contact.trainingLocation}</span>
               </li>
               <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <Globe size={14} color="#f4d38a" />

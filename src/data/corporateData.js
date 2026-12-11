@@ -15,6 +15,10 @@ export const CORPORATE_INFO = {
     phoneDisplay: '+91 7036955133',
     phoneRaw: '7036955133',
     location: 'T-Hub, Hyderabad',
+    trainingLocation:
+      'The Pharma Patashala, Rama Enclave, 3rd Floor, Opp: HDFC Bank, IDA Bollaram Road, Miyapur, Hyderabad, PIN-500049',
+    trainingMapUrl:
+      'https://www.google.com/maps/search/?api=1&query=The+Pharma+Patashala+Rama+Enclave+IDA+Bollaram+Road+Miyapur+Hyderabad+500049',
     website: 'www.vitalisgenquantaa.com',
   },
 };
@@ -174,5 +178,62 @@ export const NETWORK_CARDS = [
     description: 'Invest in your skills and build a rewarding professional future.',
     cta: 'Explore Career Development',
     route: '/academy',
+  },
+];
+
+export const TRAINING_CAMPUS_SPACES = [
+  {
+    image: '/images/campus/campus-building.jpg',
+    title: 'Training Campus Building',
+    subtitle: 'The Pharma Patashala • Rama Enclave, 3rd Floor, Miyapur',
+    featured: true,
+  },
+  {
+    image: '/images/campus/campus-classroom-1.jpg',
+    title: 'Instructor-Led Classroom Cohort',
+    subtitle: 'Interactive smart projection & live practical guidance',
+  },
+  {
+    image: '/images/campus/campus-classroom-2.jpg',
+    title: 'Live Seminar & Quality Training Hall',
+    subtitle: 'Hands-on laboratory SOPs & domain case workshops',
+  },
+  {
+    image: '/images/campus/campus-conference.jpg',
+    title: 'Executive Mentorship & Interview Room',
+    subtitle: '1-on-1 career counseling & mock interview preparation',
+  },
+  {
+    image: '/images/campus/campus-reception.jpg',
+    title: 'Student Admissions & Support Desk',
+    subtitle: 'Dedicated campus onboarding & cohort assistance',
+  },
+];
+
+export const LAB_EQUIPMENTS = [
+  {
+    image: '/images/campus/eq-dissolution-tester.jpg',
+    name: 'Electrolab Dissolution Tester',
+    spec: 'Drug release & solid-dosage analytical testing',
+  },
+  {
+    image: '/images/campus/eq-uv-spectrophotometer.jpg',
+    name: 'UV-Visible Spectrophotometer',
+    spec: 'Quantitative assay & spectral absorbance analysis',
+  },
+  {
+    image: '/images/campus/eq-karl-fischer.jpg',
+    name: 'Analab Karl Fischer Titrator',
+    spec: 'Precision moisture determination & QC titration',
+  },
+  {
+    image: '/images/campus/eq-hanna-ph-meter.jpg',
+    name: 'Hanna Benchtop pH / ISE Meter',
+    spec: 'High-accuracy pH, conductivity & buffer calibration',
+  },
+  {
+    image: '/images/campus/eq-erweka-friability.jpg',
+    name: 'Erweka Tablet Friability Tester',
+    spec: 'Mechanical tablet durability & GMP physical QC',
   },
 ];

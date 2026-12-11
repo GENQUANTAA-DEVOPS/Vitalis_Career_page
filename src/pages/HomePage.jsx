@@ -16,6 +16,8 @@ import {
   MapPin,
   Globe,
   MessageCircle,
+  ExternalLink,
+  Microscope,
 } from 'lucide-react';
 import {
   CORPORATE_INFO,
@@ -26,6 +28,8 @@ import {
   OUR_APPROACH,
   VISION_MISSION,
   NETWORK_CARDS,
+  TRAINING_CAMPUS_SPACES,
+  LAB_EQUIPMENTS,
 } from '../data/corporateData';
 import { WHATSAPP_CONFIG, BEGINNER_COURSES } from '../data/curriculumData';
 import { ScrollReveal } from '../components/ScrollReveal';
@@ -373,6 +377,104 @@ export default function HomePage({ onOpenInquiry, onOpenLead }) {
         </div>
       </section>
 
+      {/* 6.5. Physical Training Campus & Laboratory Equipments */}
+      <section className="section" id="training-campus">
+        <div className="container">
+          <ScrollReveal className="section-header">
+            <div className="section-eyebrow">Training Centre &amp; Laboratory Infrastructure</div>
+            <h2 className="section-title">
+              Real Classrooms, Analytical Labs &amp; Practical Instruments
+            </h2>
+            <p className="section-desc">
+              Experience classroom-led training and hands-on laboratory instrumentation at our
+              Hyderabad Training Centre equipped for clinical, pharmaceutical, and analytical
+              excellence.
+            </p>
+          </ScrollReveal>
+
+          <div className="campus-address-bar">
+            <div className="campus-address-meta">
+              <MapPin size={22} color="#a51c30" style={{ flexShrink: 0, marginTop: 2 }} />
+              <div>
+                <div className="campus-address-label">Hyderabad Training Centre Address</div>
+                <div className="campus-address-text">
+                  {CORPORATE_INFO.contact.trainingLocation}
+                </div>
+              </div>
+            </div>
+            <div className="campus-address-actions">
+              <a
+                href={CORPORATE_INFO.contact.trainingMapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline-dark btn-sm"
+              >
+                <ExternalLink size={14} /> Open in Google Maps
+              </a>
+              <button
+                type="button"
+                className="btn btn-crimson btn-sm"
+                onClick={() => onOpenLead('consult')}
+              >
+                Schedule Campus Visit <ArrowRight size={14} />
+              </button>
+            </div>
+          </div>
+
+          <div className="campus-gallery-grid">
+            {TRAINING_CAMPUS_SPACES.map((space, idx) => (
+              <ScrollReveal
+                key={space.image}
+                variant="up"
+                delay={idx * 50}
+                className={`campus-photo-card ${space.featured ? 'featured' : ''}`}
+              >
+                <img
+                  src={space.image}
+                  alt={`${space.title} — ${space.subtitle}`}
+                  className="campus-photo-img"
+                />
+                <div className="campus-photo-caption">
+                  <strong>{space.title}</strong>
+                  <span>{space.subtitle}</span>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          <div className="equipment-subhead">
+            <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+              <Microscope size={20} color="#0f626c" />
+              <h3 style={{ fontSize: '1.25rem', color: 'var(--hbs-ink)' }}>
+                Practical Laboratory &amp; Analytical Equipments
+              </h3>
+            </div>
+            <span style={{ fontSize: '0.84rem', color: 'var(--hbs-slate)', fontWeight: 600 }}>
+              Hands-on instrumentation training at our Miyapur Campus
+            </span>
+          </div>
+
+          <div className="equipment-grid">
+            {LAB_EQUIPMENTS.map((eq, idx) => (
+              <ScrollReveal
+                key={eq.image}
+                variant="up"
+                delay={idx * 55}
+                className="equipment-card"
+              >
+                <div className="equipment-img-box">
+                  <img src={eq.image} alt={eq.name} className="equipment-img" />
+                </div>
+                <div className="equipment-body">
+                  <div className="equipment-name">{eq.name}</div>
+                  <p className="equipment-spec">{eq.spec}</p>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 7. Join the VITALIS-GENQUANTAA Network */}
       <section className="section corp-network-band">
         <div className="container">
@@ -472,10 +574,25 @@ export default function HomePage({ onOpenInquiry, onOpenLead }) {
               <div className="corp-contact-tile">
                 <MapPin size={18} color="#0f626c" />
                 <div>
-                  <div className="corp-ct-label">Office Address</div>
+                  <div className="corp-ct-label">Corporate Office</div>
                   <div className="corp-ct-val">{CORPORATE_INFO.contact.location}</div>
                 </div>
               </div>
+              <a
+                href={CORPORATE_INFO.contact.trainingMapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="corp-contact-tile"
+                style={{ gridColumn: '1 / -1' }}
+              >
+                <MapPin size={18} color="#a51c30" style={{ flexShrink: 0 }} />
+                <div>
+                  <div className="corp-ct-label">Training Centre (Miyapur)</div>
+                  <div className="corp-ct-val" style={{ fontSize: '0.86rem', lineHeight: 1.45 }}>
+                    {CORPORATE_INFO.contact.trainingLocation}
+                  </div>
+                </div>
+              </a>
               <a
                 href={`https://${CORPORATE_INFO.contact.website}`}
                 target="_blank"
