@@ -427,12 +427,13 @@ export default function HomePage({ onOpenInquiry, onOpenLead }) {
                 key={space.image}
                 variant="up"
                 delay={idx * 50}
-                className={`campus-photo-card ${space.featured ? 'featured' : ''}`}
+                className={`campus-photo-card ${space.featured ? 'featured' : ''} ${space.portrait ? 'featured-portrait' : ''}`}
               >
                 <img
                   src={space.image}
                   alt={`${space.title} — ${space.subtitle}`}
                   className="campus-photo-img"
+                  style={space.portrait ? { objectPosition: 'center top' } : undefined}
                 />
                 <div className="campus-photo-caption">
                   <strong>{space.title}</strong>

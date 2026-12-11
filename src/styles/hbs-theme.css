@@ -3949,7 +3949,7 @@ img {
 
 .campus-gallery-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-columns: 1.35fr 1fr 1fr 1.15fr;
   grid-auto-rows: 210px;
   gap: 16px;
   margin-bottom: 34px;
@@ -3965,7 +3965,13 @@ img {
 }
 
 .campus-photo-card.featured {
-  grid-row: span 2;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.campus-photo-card.featured-portrait {
+  grid-column: 4;
+  grid-row: 1 / span 2;
 }
 
 .campus-photo-img {
@@ -4074,18 +4080,29 @@ img {
   .equipment-grid {
     grid-template-columns: repeat(3, 1fr);
   }
-}
 
-@media (max-width: 860px) {
   .campus-gallery-grid {
     grid-template-columns: repeat(2, 1fr);
     grid-auto-rows: 220px;
   }
 
   .campus-photo-card.featured {
-    grid-column: 1 / -1;
+    grid-column: 1;
     grid-row: auto;
-    height: 280px;
+    height: 290px;
+  }
+
+  .campus-photo-card.featured-portrait {
+    grid-column: 2;
+    grid-row: auto;
+    height: 290px;
+  }
+}
+
+@media (max-width: 860px) {
+  .campus-gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 220px;
   }
 }
 
@@ -4099,7 +4116,10 @@ img {
     grid-auto-rows: 220px;
   }
 
-  .campus-photo-card.featured {
-    height: 240px;
+  .campus-photo-card.featured,
+  .campus-photo-card.featured-portrait {
+    grid-column: auto;
+    grid-row: auto;
+    height: 320px;
   }
 }

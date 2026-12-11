@@ -208,6 +208,12 @@ export const TRAINING_CAMPUS_SPACES = [
     title: 'Student Admissions & Support Desk',
     subtitle: 'Dedicated campus onboarding & cohort assistance',
   },
+  {
+    image: '/images/campus/campus-leadership.jpg',
+    title: 'VITALIS × The Pharma Patashala',
+    subtitle: 'Training leadership & industry collaboration wall, Miyapur',
+    portrait: true,
+  },
 ];
 
 export const LAB_EQUIPMENTS = [
